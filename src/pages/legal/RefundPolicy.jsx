@@ -1,44 +1,44 @@
-import { Helmet } from 'react-helmet-async';
-import { RefreshCw, CheckCircle2, AlertCircle } from 'lucide-react';
+import LegalLayout from '../../components/layout/LegalLayout';
 
 export default function RefundPolicy() {
   return (
-    <div className="pt-32 pb-24 bg-black text-white min-h-screen">
-      <Helmet>
-        <title>Refund & Cancellation Policy | Deyzora Infotech</title>
-        <meta name="description" content="Refund and cancellation policy for Deyzora Infotech services." />
-        <link rel="canonical" href="https://deyzora.com/refund-policy" />
-      </Helmet>
+    <LegalLayout
+      title="Refund Policy"
+      description="Refund and cancellation guidelines for digital services provided by Deyzora Infotech."
+      canonicalPath="/refund-policy"
+      lastUpdated="December 2026"
+    >
+      <section className="space-y-3">
+        <h2 className="text-xl font-bold text-[#0F1E36]">1. Digital Service Nature</h2>
+        <p>
+          Because Deyzora Infotech provides custom design, development, and setup services, completed labor and third-party purchases cannot be returned.
+        </p>
+      </section>
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6">
-        <div className="mb-12 text-center">
-          <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#0070F3] bg-white/5 border border-white/10 px-4 py-1.5 rounded-full mb-4 inline-block">
-            Client Protection
-          </span>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-white mb-4">Refund Policy</h1>
-          <p className="text-sm text-white/60">Last updated: July 2026</p>
-        </div>
+      <section className="space-y-3">
+        <h2 className="text-xl font-bold text-[#0F1E36]">2. Cancellation Before Work Starts</h2>
+        <p>
+          If a project is cancelled before design or development work has commenced, any initial deposit (excluding third-party fees already incurred) is eligible for a refund after review.
+        </p>
+      </section>
 
-        <div className="glass-card rounded-3xl p-8 sm:p-12 space-y-8 text-white/80 text-sm leading-relaxed border border-white/10">
-          <section>
-            <h2 className="text-xl font-bold text-white mb-3 flex items-center gap-2">
-              <RefreshCw className="w-5 h-5 text-[#0070F3]" /> 1. Refund Eligibility
-            </h2>
-            <p>
-              We strive for 100% satisfaction. If a project is cancelled prior to design approval or code development start, a 100% full refund of the initial deposit is processed within 5 business days.
-            </p>
-          </section>
+      <section className="space-y-3">
+        <h2 className="text-xl font-bold text-[#0F1E36]">3. Revisions &amp; Milestones</h2>
+        <p>
+          Included revision rounds are provided during active project stages so deliverables align with the agreed brief. Once a milestone is reviewed, approved, and delivered, payments for that completed milestone are non-refundable.
+        </p>
+      </section>
 
-          <section>
-            <h2 className="text-xl font-bold text-white mb-3 flex items-center gap-2">
-              <AlertCircle className="w-5 h-5 text-amber-400" /> 2. Completed Milestones
-            </h2>
-            <p>
-              Once a milestone is reviewed, approved, and handed over to client production servers, payments for that completed milestone are non-refundable.
-            </p>
-          </section>
-        </div>
-      </div>
-    </div>
+      <section className="space-y-3">
+        <h2 className="text-xl font-bold text-[#0F1E36]">4. Contact</h2>
+        <p>
+          For billing or refund enquiries, email{' '}
+          <a href="mailto:deyzorainfotech@gmail.com" className="text-[#C44572] font-semibold hover:underline">
+            deyzorainfotech@gmail.com
+          </a>
+          .
+        </p>
+      </section>
+    </LegalLayout>
   );
 }

@@ -1,43 +1,42 @@
-import { Helmet } from 'react-helmet-async';
-import { motion } from 'framer-motion';
+import SeoHead from '../components/common/SeoHead';
 import { Container } from '../components/ui/Container';
 import { Button } from '../components/ui/Button';
 
 export default function NotFound() {
   return (
-    <>
-      <Helmet>
-        <title>404 - Page Not Found | Deyzora Infotech</title>
-      </Helmet>
+    <div className="min-h-[75vh] studio-obsidian text-white flex items-center justify-center py-16">
+      <SeoHead
+        title="404 - Page Not Found | Deyzora Infotech"
+        description="The requested page could not be found on Deyzora Infotech."
+        path="/404"
+      />
 
-      <main className="min-h-screen bg-[var(--color-bg-dark)] flex items-center justify-center relative overflow-hidden">
-        {/* Deep Space Background Glow */}
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-          <div className="w-[600px] h-[600px] bg-[var(--color-accent)]/10 rounded-full blur-[150px]" />
-        </div>
-
-        <Container className="relative z-10 text-center">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5 }}
-            className="flex flex-col items-center"
-          >
-            <h1 className="text-[12rem] font-black font-display leading-none text-transparent bg-clip-text bg-gradient-to-b from-white to-white/10 select-none">
-              404
-            </h1>
-            <div className="text-2xl font-display font-bold text-white mb-4 mt-[-2rem]">
-              Signal Lost in Deep Space.
-            </div>
-            <p className="text-[var(--color-text-gray)] mb-10 max-w-md">
-              The page you are looking for has been moved, deleted, or never existed in our architecture.
-            </p>
-            <Button to="/" variant="primary" size="lg">
-              Return to Base
+      <Container className="text-center">
+        <div className="flex flex-col items-center max-w-md mx-auto">
+          <div className="text-7xl sm:text-8xl font-extrabold text-[#50E3C2] font-display tracking-tight mb-3">
+            404
+          </div>
+          <h1 className="text-2xl sm:text-3xl font-bold text-white mb-3">
+            Page Not Found
+          </h1>
+          <p className="text-sm sm:text-base text-zinc-300 mb-8">
+            The page you are looking for may have been moved or does not exist.
+          </p>
+          <div className="flex flex-wrap gap-3 justify-center">
+            <Button to="/" variant="accent" size="md">
+              Return Home
             </Button>
-          </motion.div>
-        </Container>
-      </main>
-    </>
+            <Button
+              to="/services"
+              variant="secondary"
+              size="md"
+              className="bg-white/10 text-white border-white/20 hover:bg-white/20"
+            >
+              Explore Services
+            </Button>
+          </div>
+        </div>
+      </Container>
+    </div>
   );
 }

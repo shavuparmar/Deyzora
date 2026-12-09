@@ -1,69 +1,91 @@
-import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
-import { Globe, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import LegalLayout from '../../components/layout/LegalLayout';
 import { services } from '../../data/services';
 
 export default function Sitemap() {
+  const mainPages = [
+    { to: '/', label: 'Home' },
+    { to: '/about', label: 'About Us' },
+    { to: '/services', label: 'Services' },
+    { to: '/pricing', label: 'Pricing & Custom Budget' },
+    { to: '/portfolio', label: 'Portfolio' },
+    { to: '/careers', label: 'Careers & BDE Guide' },
+    { to: '/contact', label: 'Contact & Get a Quote' },
+  ];
+
+  const legalPages = [
+    { to: '/privacy-policy', label: 'Privacy Policy' },
+    { to: '/terms-and-conditions', label: 'Terms & Conditions' },
+    { to: '/refund-policy', label: 'Refund Policy' },
+    { to: '/cookie-policy', label: 'Cookie Policy' },
+  ];
+
   return (
-    <div className="pt-32 pb-24 bg-black text-white min-h-screen">
-      <Helmet>
-        <title>HTML Sitemap | Deyzora Infotech</title>
-        <meta name="description" content="Complete HTML Sitemap of Deyzora Infotech agency website." />
-        <link rel="canonical" href="https://deyzora.com/sitemap" />
-      </Helmet>
-
-      <div className="max-w-5xl mx-auto px-4 sm:px-6">
-        <div className="mb-12 text-center">
-          <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#0070F3] bg-white/5 border border-white/10 px-4 py-1.5 rounded-full mb-4 inline-block">
-            Site Navigation Index
-          </span>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-white mb-4">HTML Sitemap</h1>
+    <LegalLayout
+      title="HTML Sitemap"
+      description="Complete public page directory for Deyzora Infotech."
+      canonicalPath="/sitemap"
+      lastUpdated="December 2026"
+    >
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="rounded-[10px] bg-[#FAFAFC] border border-[#E2E8F0] p-6">
+          <h2 className="text-base font-bold text-[#0F1E36] mb-4 pb-2 border-b border-[#E2E8F0]">
+            Main Pages
+          </h2>
+          <ul className="space-y-2.5 text-sm">
+            {mainPages.map((page) => (
+              <li key={page.to}>
+                <Link
+                  to={page.to}
+                  className="text-[#475569] hover:text-[#C44572] inline-flex items-center gap-1.5 transition-colors"
+                >
+                  <ArrowRight className="w-3.5 h-3.5 text-[#0F1E36]" />
+                  <span>{page.label}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8">
-          {/* Main Pages */}
-          <div className="glass-card rounded-3xl p-6">
-            <h2 className="text-lg font-bold text-white mb-4 border-b border-white/10 pb-2">Core Pages</h2>
-            <ul className="space-y-2 text-xs text-white/70">
-              <li><Link to="/" className="hover:text-[#0070F3] transition-colors">Home Page</Link></li>
-              <li><Link to="/about" className="hover:text-[#0070F3] transition-colors">About Us</Link></li>
-              <li><Link to="/services" className="hover:text-[#0070F3] transition-colors">Services Overview</Link></li>
-              <li><Link to="/portfolio" className="hover:text-[#0070F3] transition-colors">Portfolio & Work</Link></li>
-              <li><Link to="/pricing" className="hover:text-[#0070F3] transition-colors">Pricing Matrix</Link></li>
-              <li><Link to="/blog" className="hover:text-[#0070F3] transition-colors">Engineering Blog</Link></li>
-              <li><Link to="/contact" className="hover:text-[#0070F3] transition-colors">Contact Agency</Link></li>
-            </ul>
-          </div>
-
-          {/* Service Pages */}
-          <div className="glass-card rounded-3xl p-6">
-            <h2 className="text-lg font-bold text-white mb-4 border-b border-white/10 pb-2">Dedicated Service Pages (12)</h2>
-            <ul className="space-y-2 text-xs text-white/70">
-              {services.map(s => (
-                <li key={s.id}>
-                  <Link to={`/services/${s.slug}`} className="hover:text-[#50E3C2] transition-colors flex items-center gap-1">
-                    <ArrowRight className="w-3 h-3 text-[#0070F3]" /> {s.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Legal Pages */}
-          <div className="glass-card rounded-3xl p-6">
-            <h2 className="text-lg font-bold text-white mb-4 border-b border-white/10 pb-2">Legal & Policies</h2>
-            <ul className="space-y-2 text-xs text-white/70">
-              <li><Link to="/privacy-policy" className="hover:text-[#0070F3] transition-colors">Privacy Policy</Link></li>
-              <li><Link to="/terms-and-conditions" className="hover:text-[#0070F3] transition-colors">Terms & Conditions</Link></li>
-              <li><Link to="/refund-policy" className="hover:text-[#0070F3] transition-colors">Refund Policy</Link></li>
-              <li><Link to="/cookie-policy" className="hover:text-[#0070F3] transition-colors">Cookie Policy</Link></li>
-              <li><Link to="/disclaimer" className="hover:text-[#0070F3] transition-colors">Disclaimer</Link></li>
-              <li><Link to="/accessibility" className="hover:text-[#0070F3] transition-colors">Accessibility</Link></li>
-            </ul>
-          </div>
+        <div className="rounded-[10px] bg-[#FAFAFC] border border-[#E2E8F0] p-6">
+          <h2 className="text-base font-bold text-[#0F1E36] mb-4 pb-2 border-b border-[#E2E8F0]">
+            Services ({services.length})
+          </h2>
+          <ul className="space-y-2.5 text-sm">
+            {services.map((s) => (
+              <li key={s.id}>
+                <Link
+                  to={`/services/${s.slug}`}
+                  className="text-[#475569] hover:text-[#C44572] inline-flex items-center gap-1.5 transition-colors"
+                >
+                  <ArrowRight className="w-3.5 h-3.5 text-[#0F1E36]" />
+                  <span>{s.title}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
 
+        <div className="rounded-[10px] bg-[#FAFAFC] border border-[#E2E8F0] p-6">
+          <h2 className="text-base font-bold text-[#0F1E36] mb-4 pb-2 border-b border-[#E2E8F0]">
+            Legal &amp; Policies
+          </h2>
+          <ul className="space-y-2.5 text-sm">
+            {legalPages.map((page) => (
+              <li key={page.to}>
+                <Link
+                  to={page.to}
+                  className="text-[#475569] hover:text-[#C44572] inline-flex items-center gap-1.5 transition-colors"
+                >
+                  <ArrowRight className="w-3.5 h-3.5 text-[#0F1E36]" />
+                  <span>{page.label}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
-    </div>
+    </LegalLayout>
   );
 }

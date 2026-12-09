@@ -1,41 +1,46 @@
+import SeoHead from '../common/SeoHead';
 import { Container } from '../ui/Container';
-import { motion } from 'framer-motion';
 
-export default function LegalLayout({ title, lastUpdated, children }) {
+export default function LegalLayout({ title, description, canonicalPath, lastUpdated, children }) {
+  const path = canonicalPath || '/';
+
   return (
-    <main className="bg-[var(--color-bg-dark)] min-h-screen pt-40 pb-32">
-      <Container>
-        <div className="max-w-3xl mx-auto">
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="mb-16 border-b border-[var(--color-border-subtle)] pb-12"
-          >
-            <h1 className="text-4xl md:text-5xl font-display font-bold text-white mb-4 tracking-tight">
+    <div className="bg-[#F4F3EF] text-[#0A0A0C] min-h-screen">
+      <SeoHead
+        title={`${title} | Deyzora Infotech`}
+        description={description || `${title} for Deyzora Infotech digital solutions agency.`}
+        path={path}
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: title, path },
+        ]}
+      />
+
+      <section className="section-space studio-obsidian text-white border-b border-white/10">
+        <Container>
+          <div className="max-w-3xl">
+            <span className="inline-flex items-center px-3 py-1 rounded-[10px] text-xs font-mono font-semibold uppercase tracking-widest bg-[#0070F3] text-white mb-4">
+              Policy &amp; Legal
+            </span>
+            <h1 className="text-monumental font-extrabold text-white uppercase tracking-tight mb-3">
               {title}
             </h1>
             {lastUpdated && (
-              <p className="text-[var(--color-text-gray)] font-medium">
+              <p className="text-xs sm:text-sm text-zinc-400 font-mono">
                 Last updated: {lastUpdated}
               </p>
             )}
-          </motion.div>
+          </div>
+        </Container>
+      </section>
 
-          <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.1 }}
-            className="prose prose-invert prose-lg max-w-none
-              prose-headings:font-display prose-headings:font-bold prose-headings:text-white prose-headings:tracking-tight
-              prose-p:text-[var(--color-text-gray)] prose-p:leading-relaxed
-              prose-a:text-[var(--color-accent)] prose-a:no-underline hover:prose-a:underline
-              prose-li:text-[var(--color-text-gray)] prose-li:marker:text-[var(--color-text-gray)]
-              prose-strong:text-white prose-strong:font-semibold"
-          >
+      <section className="section-space bg-[#F4F3EF]">
+        <Container>
+          <div className="max-w-4xl space-y-8 text-sm sm:text-base text-[#3F3F46] leading-relaxed">
             {children}
-          </motion.div>
-        </div>
-      </Container>
-    </main>
+          </div>
+        </Container>
+      </section>
+    </div>
   );
 }

@@ -1,227 +1,293 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link, useLocation } from 'react-router-dom';
-import { 
-  Menu, X, ChevronDown, LayoutTemplate, ShoppingBag, Cpu, Globe, 
-  Smartphone, Palette, Bot, Video, Search, Sparkles, ArrowRight, ShieldCheck, Phone
+import {
+  Menu,
+  X,
+  ChevronDown,
+  LayoutTemplate,
+  ShoppingBag,
+  Globe,
+  Palette,
+  Search,
+  Sparkles,
+  ArrowRight,
+  ShieldCheck,
+  Phone,
+  PenTool,
+  Megaphone,
+  TrendingUp,
+  Compass,
+  Wand2,
 } from 'lucide-react';
-import { useScrollDirection } from '../../hooks/useScrollDirection';
 import { mainNavigation, megaMenuServices } from '../../data/navigation';
-import mainlogo from '/deys.svg';
+import { companyInfo } from '../../data/company';
+import { buildWhatsAppUrl } from '../../utils/contactLinks';
+import BrandLogo from '../common/BrandLogo';
 
 const iconMap = {
   LayoutTemplate,
   ShoppingBag,
-  Cpu,
   Globe,
-  Smartphone,
   Palette,
-  Bot,
-  Video,
   Search,
   Sparkles,
-  ShieldCheck
+  ShieldCheck,
+  PenTool,
+  Megaphone,
+  TrendingUp,
+  Compass,
+  Wand2,
 };
 
 export default function Navbar() {
-  const { scrollDirection, isAtTop } = useScrollDirection();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [megaMenuOpen, setMegaMenuOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
-  
+  const [scrolled, setScrolled] = useState(false);
+
   const location = useLocation();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 14);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     setMobileMenuOpen(false);
     setMegaMenuOpen(false);
     setMobileServicesOpen(false);
-  }, [location.pathname]);
+  }, [location.pathname, location.hash]);
 
   useEffect(() => {
     if (mobileMenuOpen) {
       document.body.style.overflow = 'hidden';
+      window.__lenis?.stop?.();
     } else {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = '';
+      window.__lenis?.start?.();
     }
     return () => {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = '';
+      window.__lenis?.start?.();
     };
   }, [mobileMenuOpen]);
 
+  const isNavItemActive = (path) => {
+    if (path === '/') return location.pathname === '/' && !location.hash;
+    if (path.startsWith('/#')) {
+      return location.pathname === '/' && location.hash === path.slice(1);
+    }
+    return location.pathname === path || location.pathname.startsWith(`${path}/`);
+  };
+
   return (
     <>
-      <header 
-        className={`fixed top-0 left-0 right-0 z-50 pt-3 sm:pt-4 px-3 sm:px-6 pointer-events-none transition-transform duration-300 ${
-          scrollDirection === 'down' && !isAtTop && !mobileMenuOpen && !megaMenuOpen
-            ? '-translate-y-full'
-            : 'translate-y-0'
+      <header
+        className={`sticky top-0 left-0 right-0 z-50 transition-all duration-300 border-b ${
+          scrolled
+            ? 'bg-[#F4F3EF]/95 backdrop-blur-md border-[#DFDDD6]'
+            : 'bg-[#F4F3EF]/90 backdrop-blur-sm border-transparent'
         }`}
       >
-        <div className="max-w-7xl mx-auto pointer-events-auto">
-          <div 
-            className={`transition-all duration-300 rounded-full glass-capsule px-4 sm:px-6 ${
-              isAtTop ? 'py-3' : 'py-2.5'
-            }`}
-          >
-            <div className="flex items-center justify-between">
-              
-              {/* Brand Logo */}
-              <Link 
-                to="/" 
-                className="flex items-center group shrink-0 py-0.5 focus:outline-none focus:ring-2 focus:ring-[#0070F3] rounded-lg"
-                aria-label="Deyzora Infotech Home Page"
+        <div className="site-container">
+          <div className="flex items-center justify-between h-16 sm:h-[78px] gap-3">
+            {/* Deyzora Logo */}
+            <Link
+              to="/"
+              className="flex items-center shrink-0 rounded-[10px] py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0070F3]"
+              aria-label="Deyzora Infotech Home Page"
+            >
+              <BrandLogo variant="light" />
+            </Link>
+
+            {/* Editorial Navigation with layoutId motion indicator */}
+            <nav
+              className="hidden lg:flex items-center gap-1"
+              aria-label="Main Navigation"
+            >
+              {mainNavigation.map((item) => {
+                if (item.name === 'Services') {
+                  const active = isNavItemActive('/services');
+                  return (
+                    <div
+                      key={item.name}
+                      className="relative"
+                      onMouseEnter={() => setMegaMenuOpen(true)}
+                      onMouseLeave={() => setMegaMenuOpen(false)}
+                    >
+                      <Link
+                        to="/services"
+                        className={`px-3 xl:px-3.5 py-2 text-xs xl:text-sm font-medium inline-flex items-center gap-1 transition-colors whitespace-nowrap relative ${
+                          active || megaMenuOpen
+                            ? 'text-[#0A0A0C] font-semibold'
+                            : 'text-[#55555E] hover:text-[#0A0A0C]'
+                        }`}
+                        aria-current={active ? 'page' : undefined}
+                      >
+                        <span>Services</span>
+                        <ChevronDown
+                          className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                            megaMenuOpen ? 'rotate-180 text-[#0070F3]' : ''
+                          }`}
+                        />
+                        {active && (
+                          <motion.span
+                            layoutId="nav-active-bar"
+                            className="absolute bottom-0 left-3 right-3 h-[2px] bg-[#0070F3]"
+                            aria-hidden="true"
+                          />
+                        )}
+                      </Link>
+
+                      <AnimatePresence>
+                        {megaMenuOpen && (
+                          <motion.div
+                            initial={{ opacity: 0, y: 10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: 8 }}
+                            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                            className="absolute top-full left-1/2 -translate-x-1/2 pt-3 w-[min(920px,92vw)] z-50"
+                          >
+                            <div className="bg-[#0A0A0C] text-white border border-white/15 rounded-[10px] p-6 shadow-2xl grid grid-cols-3 gap-6">
+                              {Object.entries(megaMenuServices).map(([category, links]) => (
+                                <div key={category} className="flex flex-col gap-2">
+                                  <h4 className="text-[11px] font-mono font-bold text-[#50E3C2] uppercase tracking-wider px-2 pb-2 border-b border-white/10">
+                                    {category === 'WebAndSolutions'
+                                      ? 'Websites & Support'
+                                      : category === 'DigitalMarketing'
+                                        ? 'Digital Marketing'
+                                        : 'AI Studio & Design'}
+                                  </h4>
+                                  <div className="flex flex-col gap-0.5">
+                                    {links.map((link) => {
+                                      const IconComp = iconMap[link.icon] || LayoutTemplate;
+                                      return (
+                                        <Link
+                                          key={link.name}
+                                          to={link.path}
+                                          onClick={() => setMegaMenuOpen(false)}
+                                          className="p-2.5 rounded-[10px] hover:bg-white/10 transition-colors group flex items-start gap-2.5"
+                                        >
+                                          <div className="p-1.5 rounded-[8px] bg-white/10 text-[#50E3C2] group-hover:bg-[#0070F3] group-hover:text-white transition-colors shrink-0">
+                                            <IconComp className="w-4 h-4" />
+                                          </div>
+                                          <div className="min-w-0">
+                                            <div className="text-xs font-semibold text-white group-hover:text-[#50E3C2] transition-colors truncate">
+                                              {link.name}
+                                            </div>
+                                            <div className="text-[11px] text-zinc-400 leading-tight">
+                                              {link.desc}
+                                            </div>
+                                          </div>
+                                        </Link>
+                                      );
+                                    })}
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  );
+                }
+
+                const active = isNavItemActive(item.path);
+                return (
+                  <Link
+                    key={item.name}
+                    to={item.path}
+                    aria-current={active ? 'page' : undefined}
+                    className={`px-3 py-2 text-xs xl:text-sm font-medium transition-colors whitespace-nowrap relative ${
+                      active
+                        ? 'text-[#0A0A0C] font-semibold'
+                        : 'text-[#55555E] hover:text-[#0A0A0C]'
+                    }`}
+                  >
+                    {item.name}
+                    {active && (
+                      <motion.span
+                        layoutId="nav-active-bar"
+                        className="absolute bottom-0 left-3 right-3 h-[2px] bg-[#0070F3]"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </Link>
+                );
+              })}
+            </nav>
+
+            {/* Right Prominent "Start a Project" CTA & Mobile Toggle */}
+            <div className="flex items-center gap-2.5 shrink-0">
+              <Link
+                to="/#contact-enquiry"
+                className="hidden sm:inline-flex items-center gap-2 bg-[#0A0A0C] hover:bg-[#0070F3] text-white font-semibold text-xs sm:text-sm px-4 xl:px-5 min-h-[42px] rounded-[10px] transition-colors whitespace-nowrap"
               >
-                <img 
-                  src={mainlogo} 
-                  alt="Deyzora Infotech Logo" 
-                  className="h-9 sm:h-10 md:h-11 w-auto max-w-[200px] sm:max-w-[260px] object-contain transition-transform group-hover:scale-105"
-                  loading="eager"
-                  decoding="async"
-                />
+                <span>Start a Project</span>
+                <ArrowRight className="w-3.5 h-3.5" />
               </Link>
 
-              {/* Desktop Nav Items */}
-              <nav className="hidden lg:flex items-center gap-1" aria-label="Main Navigation">
-                {mainNavigation.map((item) => {
-                  if (item.name === 'Services') {
-                    const isServicesActive = location.pathname.startsWith('/services');
-                    return (
-                      <div 
-                        key={item.name}
-                        className="relative"
-                        onMouseEnter={() => setMegaMenuOpen(true)}
-                        onMouseLeave={() => setMegaMenuOpen(false)}
-                      >
-                        <Link 
-                          to="/services"
-                          className={`px-4 py-2 text-sm font-medium rounded-full flex items-center gap-1.5 transition-all focus:outline-none focus:ring-2 focus:ring-[#0070F3] ${
-                            isServicesActive || megaMenuOpen
-                              ? 'text-white bg-white/10 font-semibold'
-                              : 'text-white/70 hover:text-white hover:bg-white/5'
-                          }`}
-                        >
-                          Services
-                          <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${megaMenuOpen ? 'rotate-180 text-[#0070F3]' : ''}`} />
-                        </Link>
-
-                        {/* Mega Menu Dropdown */}
-                        <AnimatePresence>
-                          {megaMenuOpen && (
-                            <motion.div
-                              initial={{ opacity: 0, y: 12, scale: 0.98 }}
-                              animate={{ opacity: 1, y: 0, scale: 1 }}
-                              exit={{ opacity: 0, y: 8, scale: 0.98 }}
-                              transition={{ duration: 0.2, ease: "easeOut" }}
-                              className="absolute top-full left-1/2 -translate-x-1/2 pt-4 w-[840px]"
-                            >
-                              <div className="bg-[#0a0a0a]/95 backdrop-blur-3xl border border-white/15 rounded-3xl p-6 shadow-[0_30px_70px_rgba(0,0,0,0.9)] grid grid-cols-3 gap-6 relative overflow-hidden">
-                                <div className="absolute -top-20 -right-20 w-64 h-64 bg-[#0070F3]/15 rounded-full blur-[80px] pointer-events-none" />
-                                
-                                {Object.entries(megaMenuServices).map(([category, links]) => (
-                                  <div key={category} className="relative z-10 flex flex-col gap-2">
-                                    <h4 className="text-[11px] font-bold text-[#50E3C2] uppercase tracking-wider px-2 py-1 border-b border-white/10 mb-1">
-                                      {category === 'Development' ? 'Web & Code' : category === 'AppsAndDashboards' ? 'Apps & Software' : 'SEO & Optimization'}
-                                    </h4>
-                                    <div className="flex flex-col gap-1">
-                                      {links.map(link => {
-                                        const IconComp = iconMap[link.icon] || LayoutTemplate;
-                                        return (
-                                          <Link 
-                                            key={link.name} 
-                                            to={link.path}
-                                            className="p-2.5 rounded-xl hover:bg-white/5 transition-colors group/link flex items-start gap-3"
-                                          >
-                                            <div className="p-2 rounded-lg bg-white/5 border border-white/10 group-hover/link:border-[#0070F3]/40 group-hover/link:bg-[#0070F3]/10 transition-colors shrink-0">
-                                              <IconComp className="w-4 h-4 text-white/70 group-hover/link:text-[#0070F3] transition-colors" />
-                                            </div>
-                                            <div>
-                                              <div className="text-xs font-semibold text-white group-hover/link:text-[#0070F3] transition-colors">
-                                                {link.name}
-                                              </div>
-                                              <div className="text-[11px] text-white/50 leading-tight">
-                                                {link.desc}
-                                              </div>
-                                            </div>
-                                          </Link>
-                                        );
-                                      })}
-                                    </div>
-                                  </div>
-                                ))}
-
-                              </div>
-                            </motion.div>
-                          )}
-                        </AnimatePresence>
-                      </div>
-                    );
-                  }
-
-                  const isActive = location.pathname === item.path;
-                  return (
-                    <Link
-                      key={item.name}
-                      to={item.path}
-                      className={`px-4 py-2 text-sm font-medium rounded-full transition-all focus:outline-none focus:ring-2 focus:ring-[#0070F3] ${
-                        isActive
-                          ? 'text-white bg-white/10 font-semibold shadow-inner'
-                          : 'text-white/70 hover:text-white hover:bg-white/5'
-                      }`}
-                    >
-                      {item.name}
-                    </Link>
-                  );
-                })}
-              </nav>
-
-              {/* Action Buttons */}
-              <div className="flex items-center gap-3">
-                <Link
-                  to="/contact"
-                  className="hidden sm:inline-flex items-center gap-2 bg-[#0070F3] hover:bg-[#005bb5] text-white font-bold text-xs px-5 h-9 rounded-full shadow-[0_0_20px_rgba(0,112,243,0.3)] transition-all hover:scale-105 focus:outline-none focus:ring-2 focus:ring-white"
-                >
-                  <span>Start Project</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-
-                <button
-                  onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                  className="lg:hidden p-2 rounded-full bg-white/5 border border-white/10 text-white/80 hover:text-white hover:bg-white/10 transition-colors focus:outline-none focus:ring-2 focus:ring-[#0070F3]"
-                  aria-label="Toggle Mobile Menu"
-                  aria-expanded={mobileMenuOpen}
-                >
-                  {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-                </button>
-              </div>
-
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen((prev) => !prev)}
+                className="lg:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-[10px] bg-white border border-[#DFDDD6] text-[#0A0A0C] hover:bg-[#E8E6E0] transition-colors cursor-pointer"
+                aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                aria-expanded={mobileMenuOpen}
+                aria-controls="mobile-navigation-drawer"
+              >
+                {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              </button>
             </div>
           </div>
         </div>
       </header>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Mobile Full-Height Studio Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
+            id="mobile-navigation-drawer"
+            initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
-            className="fixed inset-0 z-40 bg-black/95 backdrop-blur-3xl pt-24 pb-8 px-6 flex flex-col overflow-y-auto"
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed inset-x-0 top-16 sm:top-[78px] bottom-0 z-40 bg-[#0A0A0C] text-white overflow-y-auto lg:hidden"
           >
-            <div className="flex-1 flex flex-col gap-6 max-w-md mx-auto w-full">
-              <nav className="flex flex-col gap-2" aria-label="Mobile Navigation">
+            <div className="w-full max-w-lg mx-auto px-5 py-7 flex flex-col gap-6">
+              <nav className="flex flex-col gap-1" aria-label="Mobile Navigation">
                 {mainNavigation.map((item) => {
                   if (item.name === 'Services') {
+                    const active = isNavItemActive('/services');
                     return (
-                      <div key={item.name} className="flex flex-col">
-                        <button
-                          onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
-                          className="flex items-center justify-between py-3 px-4 rounded-2xl text-lg font-semibold text-white hover:bg-white/5 transition-colors text-left"
-                        >
-                          <span>Services</span>
-                          <ChevronDown className={`w-5 h-5 transition-transform ${mobileServicesOpen ? 'rotate-180 text-[#0070F3]' : ''}`} />
-                        </button>
+                      <div key={item.name} className="flex flex-col border-b border-white/10">
+                        <div className="flex items-center justify-between gap-2">
+                          <Link
+                            to="/services"
+                            onClick={() => setMobileMenuOpen(false)}
+                            className={`flex-1 min-h-[50px] flex items-center text-lg font-display font-bold transition-colors ${
+                              active ? 'text-[#50E3C2]' : 'text-white hover:text-[#50E3C2]'
+                            }`}
+                          >
+                            Services
+                          </Link>
+                          <button
+                            type="button"
+                            onClick={() => setMobileServicesOpen((prev) => !prev)}
+                            className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-[10px] text-zinc-400 hover:text-white cursor-pointer"
+                            aria-label="Toggle service sub-links"
+                            aria-expanded={mobileServicesOpen}
+                          >
+                            <ChevronDown
+                              className={`w-5 h-5 transition-transform ${
+                                mobileServicesOpen ? 'rotate-180 text-[#50E3C2]' : ''
+                              }`}
+                            />
+                          </button>
+                        </div>
 
                         <AnimatePresence>
                           {mobileServicesOpen && (
@@ -229,20 +295,20 @@ export default function Navbar() {
                               initial={{ height: 0, opacity: 0 }}
                               animate={{ height: 'auto', opacity: 1 }}
                               exit={{ height: 0, opacity: 0 }}
-                              className="overflow-hidden pl-4 flex flex-col gap-2 border-l border-white/10 my-2"
+                              className="overflow-hidden pl-3 pb-3 flex flex-col gap-1 border-l border-[#0070F3]"
                             >
-                              <Link to="/services" className="py-2 text-sm font-semibold text-[#0070F3]">
-                                View All Services &rarr;
-                              </Link>
-                              {Object.values(megaMenuServices).flat().map((link) => (
-                                <Link
-                                  key={link.name}
-                                  to={link.path}
-                                  className="py-2 text-sm text-white/70 hover:text-white transition-colors"
-                                >
-                                  {link.name}
-                                </Link>
-                              ))}
+                              {Object.values(megaMenuServices)
+                                .flat()
+                                .map((link) => (
+                                  <Link
+                                    key={link.name}
+                                    to={link.path}
+                                    onClick={() => setMobileMenuOpen(false)}
+                                    className="min-h-[38px] px-2 flex items-center text-sm text-zinc-300 hover:text-white"
+                                  >
+                                    {link.name}
+                                  </Link>
+                                ))}
                             </motion.div>
                           )}
                         </AnimatePresence>
@@ -250,36 +316,45 @@ export default function Navbar() {
                     );
                   }
 
-                  const isActive = location.pathname === item.path;
+                  const active = isNavItemActive(item.path);
                   return (
                     <Link
                       key={item.name}
                       to={item.path}
-                      className={`py-3 px-4 rounded-2xl text-lg font-semibold transition-colors ${
-                        isActive ? 'text-white bg-white/10 font-bold' : 'text-white/70 hover:text-white hover:bg-white/5'
+                      onClick={() => setMobileMenuOpen(false)}
+                      aria-current={active ? 'page' : undefined}
+                      className={`min-h-[50px] flex items-center justify-between border-b border-white/10 text-lg font-display font-bold transition-colors ${
+                        active ? 'text-[#50E3C2]' : 'text-white hover:text-[#50E3C2]'
                       }`}
                     >
-                      {item.name}
+                      <span>{item.name}</span>
+                      <ArrowRight className="w-4 h-4 text-zinc-500" />
                     </Link>
                   );
                 })}
               </nav>
 
-              <div className="pt-6 border-t border-white/10 flex flex-col gap-4">
+              <div className="pt-2 flex flex-col gap-3">
                 <Link
-                  to="/contact"
-                  className="w-full bg-[#0070F3] text-white py-3.5 rounded-full font-bold text-center text-sm shadow-[0_0_20px_rgba(0,112,243,0.4)]"
+                  to="/#contact-enquiry"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="w-full min-h-[48px] bg-[#0070F3] hover:bg-[#0058CC] text-white rounded-[10px] font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
                 >
-                  Start Your Project
+                  <span>Start a Project</span>
+                  <ArrowRight className="w-4 h-4" />
                 </Link>
-                <a 
-                  href="https://wa.me/919879001603"
-                  target="_blank" 
+
+                <a
+                  href={buildWhatsAppUrl('Hello Deyzora Infotech! I would like to discuss a project.')}
+                  target="_blank"
                   rel="noopener noreferrer"
-                  className="text-center text-xs text-white/60 hover:text-white transition-colors flex items-center justify-center gap-1.5"
+                  className="min-h-[46px] text-center text-xs text-zinc-300 hover:text-white transition-colors flex items-center justify-center gap-1.5 border border-white/15 rounded-[10px] bg-white/5"
                 >
-                  <Phone className="w-3.5 h-3.5 text-emerald-400" />
-                  Call or WhatsApp: <span className="text-white font-semibold">+91 9879001603</span>
+                  <Phone className="w-3.5 h-3.5 text-[#50E3C2]" />
+                  <span>
+                    WhatsApp:{' '}
+                    <strong className="text-white">{companyInfo.phone}</strong>
+                  </span>
                 </a>
               </div>
             </div>

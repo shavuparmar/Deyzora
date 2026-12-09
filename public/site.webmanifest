@@ -3,12 +3,17 @@
   "short_name": "Deyzora",
   "icons": [
     {
-      "src": "/logo.svg",
-      "sizes": "192x192 512x512",
+      "src": "/deys.svg",
+      "sizes": "any",
       "type": "image/svg+xml"
+    },
+    {
+      "src": "/mainlogo.png",
+      "sizes": "512x512",
+      "type": "image/png"
     }
   ],
-  "theme_color": "#050816",
-  "background_color": "#050816",
+  "theme_color": "#0F1E36",
+  "background_color": "#FFFFFF",
   "display": "standalone"
 }

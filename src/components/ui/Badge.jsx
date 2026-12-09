@@ -1,25 +1,27 @@
 import { cn } from '../../utils/cn';
 
 export function Badge({ children, variant = 'default', size = 'md', className }) {
-  const base = "inline-flex items-center gap-1.5 font-medium rounded-full transition-colors select-none";
-  
+  const base =
+    'inline-flex items-center gap-1.5 font-semibold rounded-[10px] transition-colors select-none';
+
   const variants = {
-    default: "bg-white/10 text-white/90 border border-white/10",
-    accent: "bg-[var(--color-accent)]/15 text-[var(--color-accent)] border border-[var(--color-accent)]/30",
-    cyan: "bg-[var(--color-accent-cyan)]/15 text-[var(--color-accent-cyan)] border border-[var(--color-accent-cyan)]/30",
-    purple: "bg-[var(--color-accent-purple)]/15 text-[var(--color-accent-purple)] border border-[var(--color-accent-purple)]/30",
-    success: "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30",
-    outline: "bg-transparent text-white/70 border border-white/15",
+    default: 'bg-[#E8E6E0] text-[#0A0A0C] border border-[#DFDDD6]',
+    indigo: 'bg-[#0070F3]/10 text-[#0058CC] border border-[#0070F3]/25',
+    accent: 'bg-[#0070F3]/10 text-[#0058CC] border border-[#0070F3]/25',
+    navy: 'bg-[#0A0A0C] text-white border border-[#1E1E22]',
+    success: 'bg-emerald-50 text-emerald-800 border border-emerald-200',
+    warning: 'bg-amber-50 text-amber-800 border border-amber-200',
+    outline: 'bg-transparent text-[#55555E] border border-[#DFDDD6]',
   };
 
   const sizes = {
-    sm: "px-2.5 py-0.5 text-xs",
-    md: "px-3.5 py-1 text-xs tracking-wide uppercase",
-    lg: "px-4 py-1.5 text-sm font-semibold",
+    sm: 'px-2.5 py-0.5 text-[11px]',
+    md: 'px-3 py-1 text-xs tracking-wide uppercase',
+    lg: 'px-3.5 py-1.5 text-xs sm:text-sm font-semibold',
   };
 
   return (
-    <span className={cn(base, variants[variant], sizes[size], className)}>
+    <span className={cn(base, variants[variant] || variants.default, sizes[size] || sizes.md, className)}>
       {children}
     </span>
   );

@@ -5,25 +5,25 @@ import { faqs } from '../../data/faq';
 
 export default function FAQPreview() {
   return (
-    <section className="py-24 bg-[var(--color-bg-surface)] border-y border-white/10 relative overflow-hidden">
+    <section id="faq" className="section-space bg-[#F4F3EF] border-b border-[#DFDDD6]">
       <Container>
-        
-        {/* Section Header */}
-        <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-16">
-          <Badge variant="purple" className="mb-4">Common Questions</Badge>
-          <h2 className="text-3xl sm:text-5xl font-extrabold font-display text-white tracking-tight mb-4">
-            Frequently Asked Questions.
-          </h2>
-          <p className="text-base sm:text-lg text-white/70 leading-relaxed">
-            Everything you need to know about working with Deyzora, timelines, pricing, and support.
-          </p>
-        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div className="lg:col-span-4 lg:sticky lg:top-28">
+            <Badge variant="indigo" className="mb-4">
+              Frequently Asked Questions
+            </Badge>
+            <h2 className="text-fluid-h2 font-bold text-[#0A0A0C] mb-3">
+              Clear Answers Before We Begin.
+            </h2>
+            <p className="text-sm sm:text-base text-[#55555E] max-w-[44ch] leading-relaxed">
+              Practical explanations covering Web Development, WordPress, Shopify, Digital Marketing, AI Creative Studio, pricing, timelines, and global collaboration.
+            </p>
+          </div>
 
-        {/* Accordion List */}
-        <div className="max-w-4xl mx-auto">
-          <Accordion items={faqs} />
+          <div className="lg:col-span-8">
+            <Accordion items={faqs} />
+          </div>
         </div>
-
       </Container>
     </section>
   );

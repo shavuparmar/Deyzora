@@ -1,91 +1,89 @@
-import { MessageSquare, Palette, Code2, Rocket } from 'lucide-react';
 import { Container } from '../ui/Container';
-import { Badge } from '../ui/Badge';
+import { RevealBlock } from '../common/MotionPrimitives';
 
-const steps = [
+const approachSteps = [
   {
-    number: "01",
-    title: "Discovery & Plan",
-    icon: MessageSquare,
-    desc: "We discuss your business goals, target audience, and website requirements in plain English.",
-    timeframe: "Day 1-2"
+    number: '01',
+    title: 'Discovery & Intent',
+    desc: 'Clarify audience, offer structure, required channels, and honest budget before committing code.',
   },
   {
-    number: "02",
-    title: "Design & Wireframe",
-    icon: Palette,
-    desc: "We design modern visual layouts and clickable prototypes so you see exactly how it looks before coding.",
-    timeframe: "Day 3-4"
+    number: '02',
+    title: 'Information Architecture',
+    desc: 'Organize routes, SEO keyword alignment, wireframes, and call-to-action flows logically.',
   },
   {
-    number: "03",
-    title: "Fast Development",
-    icon: Code2,
-    desc: "We write clean, high-speed code, setup SSL security, mobile responsiveness, and payment gateways.",
-    timeframe: "Day 5-6"
+    number: '03',
+    title: 'Art Direction & Design',
+    desc: 'Compose bespoke layouts, editorial typography, brand systems, or AI commercial visuals.',
   },
   {
-    number: "04",
-    title: "Launch & Support",
-    icon: Rocket,
-    desc: "Your website goes live to the world! We provide full training, 99.9% uptime, and ongoing support.",
-    timeframe: "Day 7"
-  }
+    number: '04',
+    title: 'Precision Engineering',
+    desc: 'Semantic React, WordPress, or Shopify development verified across mobile and desktop breakpoints.',
+  },
+  {
+    number: '05',
+    title: 'Review & Tuning',
+    desc: 'Collaborate through agreed feedback rounds while tightening page speed and SEO schema.',
+  },
+  {
+    number: '06',
+    title: 'Launch & Momentum',
+    desc: 'Smooth handover paired seamlessly with ongoing technical care or performance marketing.',
+  },
 ];
 
 export default function ProcessTimeline() {
   return (
-    <section className="py-24 bg-[var(--color-bg-dark)] relative overflow-hidden">
+    <section
+      id="how-we-work"
+      className="section-space bg-white border-b border-[#DFDDD6] scroll-mt-20"
+    >
       <Container>
-        
-        {/* Section Header */}
-        <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-16">
-          <Badge variant="cyan" className="mb-4">Simple 4-Step Process</Badge>
-          <h2 className="text-3xl sm:text-5xl font-extrabold font-display text-white tracking-tight mb-4">
-            How We Build Your Website.
-          </h2>
-          <p className="text-base sm:text-lg text-white/70 leading-relaxed">
-            No confusion, no hidden delays. A clear step-by-step workflow designed to deliver your project fast.
-          </p>
-        </div>
+        <RevealBlock>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-12 mb-12 border-b border-[#DFDDD6] items-end">
+            <div className="lg:col-span-7">
+              <span className="text-xs font-mono uppercase tracking-widest text-[#0070F3] block mb-3">
+                06 &mdash; Our Approach
+              </span>
+              <h2 className="text-fluid-h1 font-bold text-[#0A0A0C]">
+                From First Spark To{' '}
+                <span className="font-editorial text-[#0070F3] font-normal">
+                  Measured
+                </span>{' '}
+                Launch.
+              </h2>
+            </div>
+            <p className="lg:col-span-5 text-sm sm:text-base text-[#55555E]">
+              Six disciplined stages keeping scope transparent, timelines grounded, and engineering clean for India and international partners.
+            </p>
+          </div>
+        </RevealBlock>
 
-        {/* Process Cards Grid (No Scroll Animation) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {steps.map((step) => {
-            const IconComp = step.icon;
-            return (
-              <div
-                key={step.number}
-                className="group relative rounded-3xl bg-white/5 border border-white/10 p-7 hover:bg-white/[0.08] hover:border-[var(--color-accent)]/50 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-6">
-                    <span className="text-3xl font-extrabold font-display text-[var(--color-accent)]/40 group-hover:text-[var(--color-accent)] transition-colors">
-                      {step.number}
-                    </span>
-                    <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-white group-hover:bg-[var(--color-accent)] group-hover:text-white transition-all">
-                      <IconComp className="w-6 h-6" />
-                    </div>
-                  </div>
-
-                  <h3 className="text-xl font-bold font-display text-white mb-3 group-hover:text-[var(--color-accent-cyan)] transition-colors">
-                    {step.title}
-                  </h3>
-
-                  <p className="text-sm text-white/70 leading-relaxed mb-6">
-                    {step.desc}
-                  </p>
+        {/* Open Architectural Lanes (No repetitive rounded boxes) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12">
+          {approachSteps.map((step, idx) => (
+            <RevealBlock key={step.number} delay={idx * 0.05}>
+              <div className="border-t-2 border-[#0A0A0C] pt-6 flex flex-col justify-between">
+                <div className="flex items-baseline justify-between gap-2 mb-4">
+                  <span className="text-4xl sm:text-5xl font-display font-bold text-[#E8E6E0] select-none">
+                    {step.number}
+                  </span>
+                  <span className="text-[11px] font-mono font-semibold text-[#0070F3] uppercase tracking-wider">
+                    Phase {step.number}
+                  </span>
                 </div>
-
-                <div className="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-white/50">
-                  <span>Estimated Time:</span>
-                  <span className="font-semibold text-white font-mono">{step.timeframe}</span>
-                </div>
+                <h3 className="text-xl font-bold text-[#0A0A0C] mb-2">
+                  {step.title}
+                </h3>
+                <p className="text-sm text-[#55555E] leading-relaxed">
+                  {step.desc}
+                </p>
               </div>
-            );
-          })}
+            </RevealBlock>
+          ))}
         </div>
-
       </Container>
     </section>
   );

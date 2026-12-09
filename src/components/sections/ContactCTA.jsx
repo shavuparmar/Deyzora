@@ -1,43 +1,43 @@
-import { ArrowRight, MessageSquare } from 'lucide-react';
+import { ArrowRight, MessageCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { companyInfo } from '../../data/company';
+import { buildWhatsAppUrl } from '../../utils/contactLinks';
 
 export default function ContactCTA() {
   return (
-    <section className="py-20 bg-black relative overflow-hidden text-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="glass-card rounded-3xl p-8 sm:p-14 overflow-hidden relative border border-white/10">
-          
-          <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8 text-center lg:text-left">
-            <div className="max-w-2xl">
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4 leading-tight">
-                Ready To Build Your Next Digital Asset?
-              </h2>
-              <p className="text-base text-white/70 leading-relaxed font-normal">
-                Get a transparent proposal and project estimation within 2 hours. Zero pressure, zero jargon.
-              </p>
-            </div>
-
-            <div className="flex flex-col sm:flex-row items-center gap-4 shrink-0">
-              <Link 
-                to="/contact" 
-                className="h-14 px-8 rounded-full bg-[#0070F3] hover:bg-[#005bb5] text-white font-bold text-base shadow-[0_0_30px_rgba(0,112,243,0.35)] flex items-center justify-center gap-2 transition-all hover:scale-105"
-              >
-                <span>Start Your Project</span>
-                <ArrowRight className="w-5 h-5" />
-              </Link>
-
-              <a 
-                href={`https://wa.me/${companyInfo.whatsapp || '919879001603'}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 h-14 px-6 rounded-full bg-white/5 border border-white/10 text-emerald-400 text-sm font-bold hover:bg-white/10 transition-colors"
-              >
-                <MessageSquare className="w-5 h-5" /> Instant WhatsApp
-              </a>
-            </div>
+    <section className="section-space bg-white border-t border-[#DFDDD6]">
+      <div className="site-container">
+        <div className="rounded-[10px] studio-obsidian text-white p-7 sm:p-12 lg:p-14 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 sm:gap-8">
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center px-3 py-1 rounded-[10px] text-xs font-mono font-semibold uppercase tracking-widest bg-[#0070F3] text-white mb-3">
+              Start Your Project
+            </span>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight mb-2.5">
+              We Build Digital Experiences That Move Businesses Forward.
+            </h2>
+            <p className="text-sm sm:text-base text-zinc-300 leading-relaxed max-w-[56ch]">
+              Discuss your website, digital marketing strategy, or AI creative campaign directly with our studio.
+            </p>
           </div>
 
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto shrink-0">
+            <Link
+              to="/#contact-enquiry"
+              className="min-h-[48px] px-6 rounded-[10px] bg-white hover:bg-[#0070F3] text-[#0A0A0C] hover:text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors"
+            >
+              <span>Start a Project</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+
+            <a
+              href={buildWhatsAppUrl('Hello Deyzora Infotech! I would like to discuss a project.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-h-[48px] px-5 rounded-[10px] bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>Chat on WhatsApp</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>

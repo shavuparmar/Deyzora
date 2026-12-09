@@ -1,53 +1,40 @@
-import { Helmet } from 'react-helmet-async';
-import { FileText, CheckCircle2, AlertTriangle, Scale } from 'lucide-react';
+import LegalLayout from '../../components/layout/LegalLayout';
 
 export default function TermsConditions() {
   return (
-    <div className="pt-32 pb-24 bg-black text-white min-h-screen">
-      <Helmet>
-        <title>Terms & Conditions | Deyzora Infotech</title>
-        <meta name="description" content="Terms and Conditions governing agency services provided by Deyzora Infotech." />
-        <link rel="canonical" href="https://deyzora.com/terms-and-conditions" />
-      </Helmet>
+    <LegalLayout
+      title="Terms & Conditions"
+      description="Terms and conditions governing website usage and digital agency services from Deyzora Infotech."
+      canonicalPath="/terms-and-conditions"
+      lastUpdated="December 2026"
+    >
+      <section className="space-y-3">
+        <h2 className="text-xl font-bold text-[#0F1E36]">1. Acceptance of Terms</h2>
+        <p>
+          By accessing this website or engaging Deyzora Infotech for web development, WordPress, Shopify, graphic design, SEO, or custom software services, you agree to these Terms &amp; Conditions.
+        </p>
+      </section>
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6">
-        <div className="mb-12 text-center">
-          <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#0070F3] bg-white/5 border border-white/10 px-4 py-1.5 rounded-full mb-4 inline-block">
-            Legal Agreement
-          </span>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-white mb-4">Terms & Conditions</h1>
-          <p className="text-sm text-white/60">Last updated: July 2026</p>
-        </div>
+      <section className="space-y-3">
+        <h2 className="text-xl font-bold text-[#0F1E36]">2. Transparent Starting Prices &amp; Project Scope</h2>
+        <p>
+          Prices listed on our website are starting estimates in INR for standard scope. Final project quotes depend on page count, custom features, and deliverables agreed in writing prior to work starting. Domain registration, web hosting, Shopify monthly subscriptions, and paid third-party themes or plugins are separate unless explicitly included.
+        </p>
+      </section>
 
-        <div className="glass-card rounded-3xl p-8 sm:p-12 space-y-8 text-white/80 text-sm leading-relaxed border border-white/10">
-          <section>
-            <h2 className="text-xl font-bold text-white mb-3 flex items-center gap-2">
-              <Scale className="w-5 h-5 text-[#0070F3]" /> 1. Agreement Scope
-            </h2>
-            <p>
-              By accessing or engaging Deyzora Infotech for web development, UI/UX design, or cloud software engineering, you agree to comply with these terms.
-            </p>
-          </section>
+      <section className="space-y-3">
+        <h2 className="text-xl font-bold text-[#0F1E36]">3. Intellectual Property &amp; Handoff</h2>
+        <p>
+          Upon full completion of agreed milestone payments, custom website code and design deliverables created specifically for the client transfer to the client. Deyzora Infotech retains the right to showcase non-confidential work in our portfolio unless agreed otherwise.
+        </p>
+      </section>
 
-          <section>
-            <h2 className="text-xl font-bold text-white mb-3 flex items-center gap-2">
-              <CheckCircle2 className="w-5 h-5 text-[#50E3C2]" /> 2. Intellectual Property & Handoff
-            </h2>
-            <p>
-              Upon 100% completion of agreed milestone payments, full intellectual property rights, source code, and design assets are transferred to the client. Deyzora Infotech retains the right to showcase non-confidential work in our portfolio.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-xl font-bold text-white mb-3 flex items-center gap-2">
-              <AlertTriangle className="w-5 h-5 text-amber-400" /> 3. Payment & Milestone Schedules
-            </h2>
-            <p>
-              Project invoices are payable according to agreed milestone schedules (e.g. 50% upfront, 50% upon deployment). Delayed payments beyond 14 days may pause development.
-            </p>
-          </section>
-        </div>
-      </div>
-    </div>
+      <section className="space-y-3">
+        <h2 className="text-xl font-bold text-[#0F1E36]">4. Payment Milestones &amp; Timelines</h2>
+        <p>
+          Standard projects typically operate on an agreed deposit-and-completion schedule (such as 50% upfront and 50% prior to final deployment). Timelines depend on timely client content, feedback, and approvals.
+        </p>
+      </section>
+    </LegalLayout>
   );
 }

@@ -1,64 +1,47 @@
-import { Helmet } from 'react-helmet-async';
-import { ShieldCheck, Lock, Eye, FileText } from 'lucide-react';
+import LegalLayout from '../../components/layout/LegalLayout';
 
 export default function PrivacyPolicy() {
   return (
-    <div className="pt-32 pb-24 bg-black text-white min-h-screen">
-      <Helmet>
-        <title>Privacy Policy | Deyzora Infotech</title>
-        <meta name="description" content="Privacy Policy of Deyzora Infotech detailing how user data is collected, processed, and protected." />
-        <link rel="canonical" href="https://deyzora.com/privacy-policy" />
-      </Helmet>
+    <LegalLayout
+      title="Privacy Policy"
+      description="Learn how Deyzora Infotech handles enquiries and protects your privacy."
+      canonicalPath="/privacy-policy"
+      lastUpdated="December 2026"
+    >
+      <section className="space-y-3">
+        <h2 className="text-xl font-bold text-[#0F1E36]">1. Frontend-Only Website &amp; Minimal Data Handling</h2>
+        <p>
+          Deyzora Infotech (&ldquo;we&rdquo;, &ldquo;our&rdquo;, &ldquo;us&rdquo;) operates this public website as a completely frontend-only showcase. Forms on this website format your enquiry locally in your browser and open WhatsApp or your email application so you can send the message directly.
+        </p>
+      </section>
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6">
-        <div className="mb-12 text-center">
-          <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#0070F3] bg-white/5 border border-white/10 px-4 py-1.5 rounded-full mb-4 inline-block">
-            Legal & Compliance
-          </span>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-white mb-4">Privacy Policy</h1>
-          <p className="text-sm text-white/60">Last updated: July 2026</p>
-        </div>
+      <section className="space-y-3">
+        <h2 className="text-xl font-bold text-[#0F1E36]">2. Information You Voluntarily Share</h2>
+        <p>When you initiate a WhatsApp message or email to us, you choose to share details such as:</p>
+        <ul className="list-disc pl-5 space-y-1.5 text-[#475569]">
+          <li><strong className="text-[#0F1E36]">Contact Details:</strong> Name, email address, and phone or WhatsApp number.</li>
+          <li><strong className="text-[#0F1E36]">Project Briefs:</strong> Service preferences, budget range, and project descriptions.</li>
+          <li><strong className="text-[#0F1E36]">Job Applications:</strong> Skills, portfolio links, and resumes attached manually to your email or WhatsApp message.</li>
+        </ul>
+      </section>
 
-        <div className="glass-card rounded-3xl p-8 sm:p-12 space-y-8 text-white/80 text-sm leading-relaxed border border-white/10">
-          <section>
-            <h2 className="text-xl font-bold text-white mb-3 flex items-center gap-2">
-              <ShieldCheck className="w-5 h-5 text-[#0070F3]" /> 1. Data Collection & Privacy Commitment
-            </h2>
-            <p>
-              Deyzora Infotech ("we", "our", "us") is dedicated to protecting your privacy. We collect minimal personal information strictly necessary for responding to inquiries, building custom web solutions, and managing client services.
-            </p>
-          </section>
+      <section className="space-y-3">
+        <h2 className="text-xl font-bold text-[#0F1E36]">3. How We Use Enquiry Information</h2>
+        <p>
+          Information you send via email or WhatsApp is used strictly to respond to your service enquiries, prepare quotations, deliver agreed projects, or review career applications. We never sell, rent, or trade personal information to third parties.
+        </p>
+      </section>
 
-          <section>
-            <h2 className="text-xl font-bold text-white mb-3 flex items-center gap-2">
-              <Lock className="w-5 h-5 text-[#50E3C2]" /> 2. Information We Collect
-            </h2>
-            <ul className="list-disc pl-5 space-y-2 text-white/70">
-              <li><strong>Contact Information:</strong> Name, email address, phone number, and company name provided via contact forms or WhatsApp.</li>
-              <li><strong>Project Data:</strong> Technical briefs, wireframes, and project specifications submitted for estimation.</li>
-              <li><strong>Usage Analytics:</strong> Anonymous browser type, IP address, and page interaction metrics for performance optimization.</li>
-            </ul>
-          </section>
-
-          <section>
-            <h2 className="text-xl font-bold text-white mb-3 flex items-center gap-2">
-              <Eye className="w-5 h-5 text-emerald-400" /> 3. Data Protection & Security
-            </h2>
-            <p>
-              We implement bank-grade SSL encryption and secure cloud servers (Vercel & AWS) to prevent unauthorized access. We never sell, rent, or trade your personal data to third parties.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-xl font-bold text-white mb-3 flex items-center gap-2">
-              <FileText className="w-5 h-5 text-[#0070F3]" /> 4. Your Rights
-            </h2>
-            <p>
-              You have the right to request access to, correction of, or deletion of your personal data at any time by emailing us at <a href="mailto:contact@deyzora.com" className="text-[#0070F3] underline">contact@deyzora.com</a>.
-            </p>
-          </section>
-        </div>
-      </div>
-    </div>
+      <section className="space-y-3">
+        <h2 className="text-xl font-bold text-[#0F1E36]">4. Contact Information</h2>
+        <p>
+          For any privacy questions or deletion requests, please email us at{' '}
+          <a href="mailto:deyzorainfotech@gmail.com" className="text-[#C44572] font-semibold hover:underline">
+            deyzorainfotech@gmail.com
+          </a>{' '}
+          or reach us on WhatsApp at +91 9879001603.
+        </p>
+      </section>
+    </LegalLayout>
   );
 }

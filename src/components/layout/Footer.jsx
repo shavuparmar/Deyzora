@@ -1,156 +1,70 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  Mail, Phone, MapPin, Send, CheckCircle2, 
-  MessageSquare, ArrowUp, Loader2, AlertCircle 
-} from 'lucide-react';
-import { 
-  FaLinkedinIn, FaInstagram, FaFacebookF, FaGithub, FaBehance, FaDribbble 
-} from 'react-icons/fa';
+import { Mail, Phone, Globe, ArrowUp, MessageSquare, MapPin } from 'lucide-react';
 import { footerNavigation } from '../../data/navigation';
 import { companyInfo } from '../../data/company';
-import logoSvg from '/deys.svg';
+import { socialLinks } from '../../data/social';
+import BrandLogo from '../common/BrandLogo';
 
 export default function Footer() {
-  const [email, setEmail] = useState('');
-  const [status, setStatus] = useState('idle');
-  const [errorMessage, setErrorMessage] = useState('');
-
-  const validateEmail = (val) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
-
-  const handleSubscribe = (e) => {
-    e.preventDefault();
-    setErrorMessage('');
-
-    if (!email.trim() || !validateEmail(email)) {
-      setStatus('error');
-      setErrorMessage('Please enter a valid email address.');
-      return;
-    }
-
-    setStatus('loading');
-    setTimeout(() => {
-      setStatus('success');
-      setEmail('');
-      setTimeout(() => setStatus('idle'), 5000);
-    }, 800);
-  };
-
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (window.__lenis) {
+      window.__lenis.scrollTo(0);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   return (
-    <footer className="bg-black border-t border-white/10 pt-16 pb-10 relative text-white/70 text-sm" id="footer">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Main Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8 pb-14 border-b border-white/10">
-          
-          {/* Column 1: Logo & Newsletter */}
-          <div className="lg:col-span-2 flex flex-col gap-6 pr-0 lg:pr-6">
-            <Link to="/" className="flex items-center group w-fit" aria-label="Deyzora Infotech Home">
-              <img 
-                src={logoSvg} 
-                alt="Deyzora Infotech Logo" 
-                className="h-24 sm:h-12 w-40 object-contain"
-                loading="lazy"
-              />
+    <footer className="bg-[#0A0A0C] text-zinc-300 border-t border-white/10" id="footer">
+      <div className="site-container pt-16 pb-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-white/10">
+          {/* Oversized Brand Summary */}
+          <div className="sm:col-span-2 lg:col-span-5 flex flex-col gap-5">
+            <Link
+              to="/"
+              className="inline-flex w-fit rounded-[10px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0070F3]"
+              aria-label="Deyzora Infotech Home"
+            >
+              <BrandLogo variant="dark" />
             </Link>
 
-            <p className="text-white/70 leading-relaxed text-xs sm:text-sm max-w-md">
-              {companyInfo.description}
+            <p className="text-sm sm:text-base text-zinc-400 leading-relaxed max-w-md">
+              Digital Product Studio, Web Engineering, Growth Marketing &amp; AI Creative Production. Operating from Surat, Gujarat, India for ambitious businesses worldwide.
             </p>
 
-            {/* Newsletter */}
-            <div className="flex flex-col gap-3 max-w-md pt-2">
-              <span className="text-xs font-bold text-white uppercase tracking-wider">Subscribe to Engineering Updates</span>
-
-              {status === 'success' ? (
-                <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs flex items-center gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" />
-                  <span>Thank you! You are subscribed to our tech newsletter.</span>
-                </div>
-              ) : (
-                <form onSubmit={handleSubscribe} className="flex flex-col gap-2">
-                  <div className="relative flex items-center">
-                    <Mail className="w-4 h-4 text-white/40 absolute left-3.5 pointer-events-none" />
-                    <input 
-                      type="email"
-                      placeholder="Enter your work email"
-                      value={email}
-                      onChange={(e) => {
-                        setEmail(e.target.value);
-                        if (status === 'error') setStatus('idle');
-                      }}
-                      className="w-full h-11 pl-10 pr-12 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/40 text-xs focus:outline-none focus:border-[#0070F3] transition-all"
-                      aria-label="Work email for newsletter"
-                    />
-                    <button 
-                      type="submit"
-                      disabled={status === 'loading'}
-                      className="absolute right-1 w-9 h-9 rounded-lg bg-[#0070F3] hover:bg-[#005bb5] text-white flex items-center justify-center transition-colors"
-                      aria-label="Subscribe"
+            {socialLinks.length > 0 && (
+              <div className="flex items-center flex-wrap gap-2.5 pt-1">
+                {socialLinks.map((social) => {
+                  const IconComp = social.icon;
+                  return (
+                    <a
+                      key={social.name}
+                      href={social.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-10 h-10 rounded-[10px] bg-white/5 border border-white/10 flex items-center justify-center text-zinc-300 hover:text-white hover:bg-[#0070F3] hover:border-[#0070F3] transition-colors"
+                      aria-label={`Deyzora Infotech on ${social.name}`}
                     >
-                      {status === 'loading' ? (
-                        <Loader2 className="w-4 h-4 animate-spin" />
-                      ) : (
-                        <Send className="w-4 h-4" />
-                      )}
-                    </button>
-                  </div>
-                  {status === 'error' && (
-                    <div className="text-[11px] text-rose-400 flex items-center gap-1.5 pl-1">
-                      <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-                      <span>{errorMessage}</span>
-                    </div>
-                  )}
-                </form>
-              )}
-            </div>
-
-            {/* Social Links */}
-            <div className="flex items-center gap-2.5 pt-2">
-              <a 
-                href={companyInfo.socialLinks.linkedin} 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white/70 hover:text-white hover:bg-[#0070F3] transition-all"
-                aria-label="LinkedIn"
-              >
-                <FaLinkedinIn className="w-4 h-4" />
-              </a>
-              <a 
-                href={companyInfo.socialLinks.instagram} 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white/70 hover:text-white hover:bg-[#0070F3] transition-all"
-                aria-label="Instagram"
-              >
-                <FaInstagram className="w-4 h-4" />
-              </a>
-              <a 
-                href={companyInfo.socialLinks.github} 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white/70 hover:text-white hover:bg-[#0070F3] transition-all"
-                aria-label="GitHub"
-              >
-                <FaGithub className="w-4 h-4" />
-              </a>
-            </div>
-
+                      <IconComp className="w-4 h-4" />
+                    </a>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
-          {/* Column 2: Company */}
-          <div className="flex flex-col gap-4">
-            <h4 className="text-xs font-bold text-white uppercase tracking-wider border-l-2 border-[#0070F3] pl-2.5 py-0.5">
-              Company
-            </h4>
-            <ul className="flex flex-col gap-2.5 text-xs sm:text-sm">
-              {footerNavigation.company.map((item) => (
+          {/* Navigation */}
+          <div className="lg:col-span-2 flex flex-col gap-3.5">
+            <h3 className="text-[11px] font-mono font-bold text-[#50E3C2] uppercase tracking-widest">
+              Explore
+            </h3>
+            <ul className="flex flex-col gap-2 text-sm">
+              {footerNavigation.quickLinks.map((item) => (
                 <li key={item.name}>
-                  <Link to={item.path} className="hover:text-white transition-colors text-white/70">
+                  <Link
+                    to={item.path}
+                    className="text-zinc-400 hover:text-white transition-colors inline-block py-0.5"
+                  >
                     {item.name}
                   </Link>
                 </li>
@@ -158,15 +72,18 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: Services */}
-          <div className="flex flex-col gap-4">
-            <h4 className="text-xs font-bold text-white uppercase tracking-wider border-l-2 border-[#50E3C2] pl-2.5 py-0.5">
+          {/* Services */}
+          <div className="lg:col-span-2 flex flex-col gap-3.5">
+            <h3 className="text-[11px] font-mono font-bold text-[#50E3C2] uppercase tracking-widest">
               Services
-            </h4>
-            <ul className="flex flex-col gap-2.5 text-xs sm:text-sm">
+            </h3>
+            <ul className="flex flex-col gap-2 text-sm">
               {footerNavigation.services.map((item) => (
                 <li key={item.name}>
-                  <Link to={item.path} className="hover:text-white transition-colors text-white/70">
+                  <Link
+                    to={item.path}
+                    className="text-zinc-400 hover:text-white transition-colors inline-block py-0.5"
+                  >
                     {item.name}
                   </Link>
                 </li>
@@ -174,76 +91,90 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 4: Contact Info */}
-          <div className="flex flex-col gap-4">
-            <h4 className="text-xs font-bold text-white uppercase tracking-wider border-l-2 border-emerald-400 pl-2.5 py-0.5">
-              Contact Us
-            </h4>
-            
-            <div className="flex flex-col gap-3 text-xs">
-              <a 
-                href={`mailto:${companyInfo.email}`} 
-                className="flex items-center gap-2.5 text-white/80 hover:text-white transition-colors"
+          {/* Contact Details */}
+          <div className="lg:col-span-3 flex flex-col gap-3.5">
+            <h3 className="text-[11px] font-mono font-bold text-[#50E3C2] uppercase tracking-widest">
+              Direct Studio Channels
+            </h3>
+            <div className="flex flex-col gap-3 text-sm">
+              <a
+                href={`mailto:${companyInfo.email}`}
+                className="flex items-start gap-2.5 text-zinc-300 hover:text-white transition-colors break-all"
               >
-                <Mail className="w-4 h-4 text-[#50E3C2]" />
-                <span className="truncate">{companyInfo.email}</span>
+                <Mail className="w-4 h-4 text-[#0070F3] shrink-0 mt-0.5" />
+                <span>{companyInfo.email}</span>
               </a>
 
-              <a 
-                href={`tel:${companyInfo.phone}`} 
-                className="flex items-center gap-2.5 text-white/80 hover:text-white transition-colors"
+              <a
+                href={`tel:${companyInfo.phone.replace(/\s+/g, '')}`}
+                className="flex items-center gap-2.5 text-zinc-300 hover:text-white transition-colors"
               >
-                <Phone className="w-4 h-4 text-[#50E3C2]" />
+                <Phone className="w-4 h-4 text-[#0070F3] shrink-0" />
                 <span>{companyInfo.phone}</span>
               </a>
 
-              <div className="flex items-start gap-2.5 text-white/70">
-                <MapPin className="w-4 h-4 text-[#50E3C2] shrink-0 mt-0.5" />
-                <span className="leading-snug">{companyInfo.address}</span>
+              <div className="flex items-start gap-2.5 text-zinc-400">
+                <MapPin className="w-4 h-4 text-[#0070F3] shrink-0 mt-0.5" />
+                <span>{companyInfo.address}</span>
               </div>
-            </div>
 
-            <div className="pt-2">
-              <a 
+              <a
+                href={companyInfo.website}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2.5 text-zinc-300 hover:text-white transition-colors"
+              >
+                <Globe className="w-4 h-4 text-[#0070F3] shrink-0" />
+                <span>{companyInfo.websiteDisplay}</span>
+              </a>
+
+              <a
                 href={`https://wa.me/${companyInfo.whatsapp}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-white/5 border border-white/10 text-emerald-400 text-xs font-bold hover:bg-white/10 transition-colors"
+                className="mt-1 inline-flex items-center justify-center gap-2 px-4 min-h-[42px] rounded-[10px] bg-white/10 hover:bg-[#0070F3] text-white text-xs font-semibold transition-colors w-fit"
               >
-                <MessageSquare className="w-3.5 h-3.5" /> WhatsApp Support
+                <MessageSquare className="w-3.5 h-3.5" />
+                <span>WhatsApp Desk</span>
               </a>
             </div>
-
           </div>
-
         </div>
 
-        {/* Footer Bottom Bar */}
-        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-white/50">
-          
-          <div>
-            &copy; {new Date().getFullYear()} Deyzora Infotech. All rights reserved.
+        {/* Bottom Copyright & Legal Bar */}
+        <div className="pt-7 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
+          <div className="text-center md:text-left">
+            &copy; {new Date().getFullYear()} {companyInfo.name}. Crafted in Surat, Gujarat, India.
           </div>
 
-          <div className="flex items-center gap-5 flex-wrap justify-center">
-            <Link to="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>
-            <Link to="/terms-and-conditions" className="hover:text-white transition-colors">Terms</Link>
-            <Link to="/refund-policy" className="hover:text-white transition-colors">Refunds</Link>
-            <Link to="/cookie-policy" className="hover:text-white transition-colors">Cookies</Link>
-            <Link to="/sitemap" className="hover:text-white transition-colors">Sitemap</Link>
-            
+          <div className="flex items-center gap-x-5 gap-y-2 flex-wrap justify-center">
+            <Link to="/privacy-policy" className="hover:text-white transition-colors">
+              Privacy Policy
+            </Link>
+            <Link to="/terms-and-conditions" className="hover:text-white transition-colors">
+              Terms &amp; Conditions
+            </Link>
+            <Link to="/refund-policy" className="hover:text-white transition-colors">
+              Refund Policy
+            </Link>
+            <Link to="/cookie-policy" className="hover:text-white transition-colors">
+              Cookie Policy
+            </Link>
+            <Link to="/sitemap" className="hover:text-white transition-colors">
+              Sitemap
+            </Link>
+
             <button
+              type="button"
               onClick={scrollToTop}
-              className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/5 border border-white/10 hover:border-white/30 text-white/80 hover:text-white transition-all ml-2"
+              className="inline-flex items-center gap-1.5 px-3 min-h-[36px] rounded-[10px] bg-white/10 hover:bg-[#0070F3] text-white font-medium transition-colors cursor-pointer"
               aria-label="Back to top"
             >
-              <ArrowUp className="w-3.5 h-3.5 text-[#0070F3]" />
+              <ArrowUp className="w-3.5 h-3.5 text-[#50E3C2]" />
               <span>Top</span>
             </button>
           </div>
-
         </div>
-
       </div>
     </footer>
   );

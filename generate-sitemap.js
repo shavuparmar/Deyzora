@@ -1,83 +1,106 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import dotenv from 'dotenv';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-dotenv.config();
+const SITE_URL = process.env.VITE_SITE_URL || 'https://deyzora.vercel.app';
 
-const SITE_URL = process.env.VITE_SITE_URL || 'https://deyzora.com';
-
-const serviceIds = [
+const serviceSlugs = [
   'website-development',
-  'landing-page-development',
   'business-website',
-  'portfolio-website',
-  'ecommerce-development',
-  'web-application',
-  'admin-dashboard',
-  'ui-ux-design',
+  'landing-page-development',
+  'wordpress-development',
+  'shopify-development',
+  'ecommerce-solutions',
   'website-redesign',
+  'social-media-marketing',
+  'google-ads-lead-generation',
+  'seo-services',
+  'content-strategy',
+  'ai-creative-studio',
+  'graphic-design',
+  'logo-and-branding',
+  'social-media-posters',
   'website-maintenance',
-  'seo-ready-website',
-  'performance-optimization'
+  'web-applications',
 ];
 
-const blogIds = [
-  'future-of-web-development-2026',
-  'why-business-needs-custom-website',
-  'mastering-ui-ux-design',
-  'optimizing-wordpress-speed',
-  'psychology-of-color-logo-design',
-  'react-server-components-explained'
+const portfolioSlugs = [
+  'deyzora-infotech-agency-platform',
+  'retail-shopify-storefront-concept',
+  'multi-page-wordpress-service-concept',
+  'healthcare-clinic-appointment-concept',
+  'ai-product-campaign-studio-specimen',
+  'minimalist-brand-identity-system',
+  'digital-marketing-seo-funnel-concept',
 ];
 
-const staticRoutes = [
+const publicStaticRoutes = [
   '/',
   '/about',
   '/services',
+  '/ai-creative-studio',
   '/portfolio',
   '/pricing',
-  '/blog',
+  '/careers',
   '/contact',
+  '/faq',
   '/privacy-policy',
   '/terms-and-conditions',
   '/refund-policy',
   '/cookie-policy',
-  '/disclaimer',
-  '/accessibility',
-  '/sitemap'
+  '/sitemap',
 ];
 
 const allRoutes = [
-  ...staticRoutes, 
-  ...serviceIds.map(id => `/services/${id}`),
-  ...blogIds.map(id => `/blog/${id}`)
+  ...publicStaticRoutes,
+  ...serviceSlugs.map((slug) => `/services/${slug}`),
+  ...portfolioSlugs.map((slug) => `/portfolio/${slug}`),
 ];
 
 const uniqueRoutes = [...new Set(allRoutes)];
+const today = new Date().toISOString().split('T')[0];
 
 const sitemapContent = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${uniqueRoutes.map(route => `
-  <url>
+${uniqueRoutes
+  .map((route) => {
+    let priority = '0.6';
+    let changefreq = 'monthly';
+    if (route === '/') {
+      priority = '1.0';
+      changefreq = 'weekly';
+    } else if (
+      ['/services', '/ai-creative-studio', '/portfolio', '/pricing', '/careers', '/contact', '/about'].includes(
+        route
+      )
+    ) {
+      priority = '0.9';
+      changefreq = 'weekly';
+    } else if (route.startsWith('/services/') || route.startsWith('/portfolio/')) {
+      priority = '0.8';
+      changefreq = 'weekly';
+    }
+
+    return `  <url>
     <loc>${SITE_URL}${route}</loc>
-    <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>
-    <changefreq>${route === '/' ? 'weekly' : 'monthly'}</changefreq>
-    <priority>${route === '/' ? '1.0' : route.includes('/services/') ? '0.8' : '0.6'}</priority>
-  </url>
-`).join('')}
+    <lastmod>${today}</lastmod>
+    <changefreq>${changefreq}</changefreq>
+    <priority>${priority}</priority>
+  </url>`;
+  })
+  .join('\n')}
 </urlset>`;
 
 const publicDir = path.join(__dirname, 'public');
 if (!fs.existsSync(publicDir)) {
-  fs.mkdirSync(publicDir);
+  fs.mkdirSync(publicDir, { recursive: true });
 }
 
 fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), sitemapContent.trim());
-console.log('✅ sitemap.xml generated successfully!');
+console.log(`Generated sitemap.xml with ${uniqueRoutes.length} public URLs.`);
 
 const robotsContent = `User-agent: *
 Allow: /
@@ -86,4 +109,4 @@ Sitemap: ${SITE_URL}/sitemap.xml
 `;
 
 fs.writeFileSync(path.join(publicDir, 'robots.txt'), robotsContent.trim());
-console.log('✅ robots.txt generated successfully!');
+console.log('Generated robots.txt successfully.');

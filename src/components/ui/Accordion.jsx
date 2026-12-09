@@ -5,31 +5,35 @@ import { cn } from '../../utils/cn';
 
 export function AccordionItem({ question, answer, isOpen, onToggle }) {
   return (
-    <div className="border-b border-white/10 last:border-none">
+    <div className="border-b border-[#DFDDD6] last:border-none">
       <button
+        type="button"
         onClick={onToggle}
-        className="w-full py-5 flex items-center justify-between text-left gap-4 group"
+        aria-expanded={isOpen}
+        className="w-full py-5 flex items-center justify-between text-left gap-4 group cursor-pointer"
       >
-        <span className="text-base sm:text-lg font-medium text-white group-hover:text-[var(--color-accent)] transition-colors">
+        <span className="text-sm sm:text-base font-semibold text-[#0A0A0C] group-hover:text-[#0070F3] transition-colors">
           {question}
         </span>
-        <div className={cn(
-          "w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center shrink-0 transition-transform duration-300",
-          isOpen && "rotate-180 bg-[var(--color-accent)]/20 border-[var(--color-accent)]/40 text-[var(--color-accent)]"
-        )}>
-          <ChevronDown className="w-4 h-4 text-white/70" />
+        <div
+          className={cn(
+            'w-9 h-9 rounded-[10px] bg-[#F4F3EF] border border-[#DFDDD6] flex items-center justify-center shrink-0 transition-transform duration-200 text-[#55555E]',
+            isOpen && 'rotate-180 bg-[#0070F3] border-[#0070F3] text-white'
+          )}
+        >
+          <ChevronDown className="w-4 h-4" />
         </div>
       </button>
       <AnimatePresence initial={false}>
         {isOpen && (
           <motion.div
             initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
+            animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
+            transition={{ duration: 0.2, ease: 'easeInOut' }}
             className="overflow-hidden"
           >
-            <p className="pb-6 text-sm sm:text-base text-[var(--color-text-gray)] leading-relaxed">
+            <p className="pb-5 text-sm text-[#55555E] leading-relaxed">
               {answer}
             </p>
           </motion.div>
@@ -53,7 +57,12 @@ export function Accordion({ items, allowMultiple = false, className }) {
   };
 
   return (
-    <div className={cn("bg-white/5 border border-white/10 rounded-3xl p-6 sm:p-8 backdrop-blur-md", className)}>
+    <div
+      className={cn(
+        'bg-white border border-[#E2E8F0] rounded-[10px] px-4 sm:px-6 lg:px-8 py-2',
+        className
+      )}
+    >
       {items.map((item, index) => (
         <AccordionItem
           key={index}

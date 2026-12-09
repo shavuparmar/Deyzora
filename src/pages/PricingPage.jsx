@@ -1,209 +1,446 @@
-import { useState } from 'react';
-import { Helmet } from 'react-helmet-async';
-import { Link } from 'react-router-dom';
-import { CheckCircle2, Clock, ShieldCheck, Sparkles, ArrowRight, Layers, Briefcase } from 'lucide-react';
-import { pricingCategories, pricingPlans, optionalAddons } from '../data/pricing';
+import { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
+import SeoHead from '../components/common/SeoHead';
+import {
+  CheckCircle2,
+  XCircle,
+  PlusCircle,
+  MessageCircle,
+  ArrowRight,
+  Info,
+  Layers,
+} from 'lucide-react';
+import {
+  pricingCategories,
+  pricingPlans,
+  designBrandingPricing,
+  maintenanceSupportPricing,
+  pricingProfitabilityRules,
+  packageComparisonRows,
+} from '../data/pricing';
+import { buildPackageWhatsAppUrl } from '../utils/contactLinks';
+import { PricingCard } from '../components/cards/PricingCard';
+import CustomBudgetSection from '../components/sections/CustomBudgetSection';
 
 export default function PricingPage() {
   const [activeCategory, setActiveCategory] = useState('all');
+  const [mobileCompareTab, setMobileCompareTab] = useState('business');
+  const location = useLocation();
 
-  const filteredPlans = activeCategory === 'all'
-    ? pricingPlans
-    : pricingPlans.filter(p => p.category === activeCategory);
+  useEffect(() => {
+    if (location.hash) {
+      const id = location.hash.replace('#', '');
+      const el = document.getElementById(id);
+      if (el) {
+        setTimeout(() => {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 120);
+      }
+    }
+  }, [location.hash]);
+
+  const websitePlans = pricingPlans.filter((p) => p.category === 'website');
+  const wordpressPlans = pricingPlans.filter((p) => p.category === 'wordpress');
+  const shopifyPlans = pricingPlans.filter((p) => p.category === 'shopify');
+
+  const showCategory = (cat) => activeCategory === 'all' || activeCategory === cat;
+
+  const mobileCompareColumns = [
+    { id: 'starter', label: 'Starter (₹1,499)' },
+    { id: 'business', label: 'Business (₹2,499)' },
+    { id: 'professional', label: 'Professional (₹4,999)' },
+    { id: 'wordpress', label: 'WordPress' },
+    { id: 'shopify', label: 'Shopify' },
+  ];
+
+  const filterTabs = [{ id: 'all', name: 'All Categories' }, ...pricingCategories];
 
   return (
-    <div className="pt-32 pb-24 bg-black text-white min-h-screen">
-      <Helmet>
-        <title>Transparent Agency Investment Matrix & Plans | Deyzora Infotech</title>
-        <meta 
-          name="description" 
-          content="Explore transparent investment pricing for websites, mobile apps, e-commerce, web applications, SaaS platforms, and enterprise software by Deyzora Infotech." 
-        />
-        <link rel="canonical" href="https://deyzora.com/pricing" />
-      </Helmet>
+    <div className="bg-[#F4F3EF] text-[#0A0A0C] min-h-screen">
+      <SeoHead
+        title="Pricing & Packages | Websites, WordPress & Shopify | Deyzora Infotech"
+        description="Transparent starting packages in INR for Website Development, WordPress, Shopify stores, Graphic Design, Maintenance & Budget Solutions by Deyzora Infotech."
+        path="/pricing"
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Pricing', path: '/pricing' },
+        ]}
+      />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Hero */}
-        <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-14">
-          <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#0070F3] bg-white/5 border border-white/10 px-4 py-1.5 rounded-full mb-4">
-            Fixed Scope Investment Matrix
-          </span>
-          <h1 className="text-4xl sm:text-6xl font-extrabold text-white tracking-tight mb-6 leading-tight">
-            Transparent Pricing For Every Scale
-          </h1>
-          <p className="text-base sm:text-lg text-white/70 leading-relaxed font-normal">
-            No hidden costs. No unexpected fees. Fixed quotes with milestone deliverables and source code ownership.
-          </p>
-        </div>
-
-        {/* Category Tabs */}
-        <div className="flex items-center justify-center flex-wrap gap-2.5 mb-14">
-          {pricingCategories.map(cat => (
-            <button
-              key={cat.id}
-              onClick={() => setActiveCategory(cat.id)}
-              className={`px-5 py-2.5 rounded-full text-xs font-bold transition-all focus:outline-none ${
-                activeCategory === cat.id
-                  ? 'bg-[#0070F3] text-white shadow-[0_0_20px_rgba(0,112,243,0.4)]'
-                  : 'bg-white/5 text-white/70 hover:text-white hover:bg-white/10 border border-white/10'
-              }`}
-            >
-              {cat.name}
-            </button>
-          ))}
-        </div>
-
-        {/* Plans Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch mb-20">
-          {filteredPlans.map((plan) => (
-            <div
-              key={plan.id}
-              className={`glass-card rounded-3xl p-8 flex flex-col justify-between relative transition-all duration-300 ${
-                plan.isEnterprise
-                  ? 'border-2 border-[#50E3C2] bg-gradient-to-b from-[#50E3C2]/10 to-black shadow-[0_0_50px_rgba(80,227,194,0.15)]'
-                  : plan.popular
-                  ? 'border-2 border-[#0070F3] shadow-[0_0_40px_rgba(0,112,243,0.3)]'
-                  : ''
-              }`}
-            >
-              {/* Badge Overlay */}
-              {plan.badge && (
-                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
-                  <span className={`text-white text-[10px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full shadow-lg ${
-                    plan.isEnterprise ? 'bg-[#50E3C2] text-black' : 'bg-[#0070F3]'
-                  }`}>
-                    {plan.badge}
-                  </span>
-                </div>
-              )}
-
-              <div>
-                {/* Header */}
-                <div className="mb-6">
-                  <h3 className="text-2xl font-bold text-white mb-2">{plan.name}</h3>
-                  <p className="text-xs text-white/70 leading-relaxed min-h-[36px]">
-                    {plan.tagline}
-                  </p>
-                </div>
-
-                {/* Price block */}
-                <div className="mb-6 pb-6 border-b border-white/10">
-                  <div className="flex items-baseline gap-2 mb-1">
-                    <span className="text-4xl font-black text-white tracking-tight">
-                      {plan.price}
-                    </span>
-                    {plan.originalPrice && (
-                      <span className="text-sm text-white/40 line-through">
-                        {plan.originalPrice}
-                      </span>
-                    )}
-                  </div>
-                  <span className="text-xs text-white/50 uppercase tracking-wider">{plan.period}</span>
-                </div>
-
-                {/* Ideal For & Timeline Meta */}
-                <div className="space-y-2 mb-6 text-xs">
-                  <div className="flex items-center gap-2 p-2.5 rounded-xl bg-white/5 border border-white/10 text-white/80">
-                    <Clock className="w-4 h-4 text-[#50E3C2] shrink-0" />
-                    <span>Timeline: <strong className="text-white">{plan.deliveryTime}</strong></span>
-                  </div>
-                  {plan.idealFor && (
-                    <div className="flex items-center gap-2 p-2.5 rounded-xl bg-white/5 border border-white/10 text-white/80">
-                      <Briefcase className="w-4 h-4 text-[#0070F3] shrink-0" />
-                      <span className="truncate">Ideal: <strong className="text-white">{plan.idealFor}</strong></span>
-                    </div>
-                  )}
-                </div>
-
-                {/* Deliverables preview */}
-                {plan.deliverables && (
-                  <div className="mb-6">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-white/50 block mb-2">Key Deliverables:</span>
-                    <div className="flex flex-wrap gap-1.5">
-                      {plan.deliverables.map((deliv, idx) => (
-                        <span key={idx} className="text-[10px] font-semibold text-white/80 bg-white/5 px-2.5 py-1 rounded-md border border-white/10">
-                          {deliv}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {/* Features List */}
-                <div className="space-y-3 mb-8">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-white/50 block mb-3">Included Specifications:</span>
-                  {plan.features.map((feature, i) => (
-                    <div key={i} className="flex items-start gap-3 text-xs text-white/85 leading-snug">
-                      <CheckCircle2 className="w-4 h-4 text-[#50E3C2] shrink-0 mt-0.5" />
-                      <span>{feature}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* CTA Button */}
-              <div className="pt-4 mt-auto border-t border-white/10">
-                <Link
-                  to={plan.ctaLink}
-                  className={`w-full py-3.5 rounded-full font-bold text-center text-xs block transition-all hover:scale-105 ${
-                    plan.isEnterprise
-                      ? 'bg-[#50E3C2] hover:bg-[#3ec4a6] text-black shadow-[0_0_25px_rgba(80,227,194,0.4)]'
-                      : plan.popular
-                      ? 'bg-[#0070F3] hover:bg-[#005bb5] text-white shadow-[0_0_20px_rgba(0,112,243,0.4)]'
-                      : 'bg-white/10 hover:bg-white/20 text-white'
-                  }`}
-                >
-                  {plan.ctaText}
-                </Link>
-              </div>
-
+      {/* Page Header */}
+      <section className="section-space studio-obsidian text-white border-b border-white/10">
+        <div className="site-container">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+            <div className="lg:col-span-7">
+              <span className="inline-flex items-center px-3 py-1 rounded-[10px] text-xs font-mono font-semibold uppercase tracking-widest bg-[#0070F3] text-white mb-4">
+                Standard Pricing
+              </span>
+              <h1 className="text-monumental font-extrabold text-white uppercase tracking-tight mb-5">
+                TRANSPARENT{' '}
+                <span className="font-editorial lowercase font-normal text-[#50E3C2]">
+                  pricing
+                </span>
+                .
+              </h1>
+              <p className="text-sm sm:text-base text-zinc-300 max-w-[60ch] leading-relaxed">
+                Simple Pricing. Clear Deliverables. Choose a starting package tailored to your project goals, or request a tailored custom quotation.
+              </p>
             </div>
-          ))}
-        </div>
 
-        {/* Optional Addons Matrix */}
-        <div className="glass-card rounded-3xl p-8 sm:p-12 border border-white/10 mb-16">
-          <div className="max-w-2xl mx-auto text-center mb-10">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white mb-3">Optional Infrastructure Add-ons</h2>
-            <p className="text-xs sm:text-sm text-white/70">Enhance your web architecture with dedicated hosting, AI bots, and SEO speed boosts.</p>
+            <div className="lg:col-span-5">
+              <div className="flex items-start gap-2.5 px-4 py-3.5 rounded-[10px] bg-white/10 border border-white/15 text-xs sm:text-sm text-zinc-200">
+                <Info className="w-4 h-4 text-[#50E3C2] shrink-0 mt-0.5" />
+                <span>
+                  <strong className="text-white">Starting Price Policy:</strong> All listed prices are starting prices in INR. Domain, hosting, Shopify subscriptions, and paid plugins are separate.
+                </span>
+              </div>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {optionalAddons.map((addon) => (
-              <div key={addon.id} className="p-6 rounded-2xl bg-white/5 border border-white/10 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <h3 className="text-base font-bold text-white">{addon.name}</h3>
-                    <span className="text-xs font-bold text-[#50E3C2] bg-[#50E3C2]/10 px-2.5 py-1 rounded-full border border-[#50E3C2]/30">
-                      {addon.price} <span className="text-[10px] text-white/50">{addon.period}</span>
-                    </span>
-                  </div>
-                  <p className="text-xs text-white/70 leading-relaxed">{addon.description}</p>
-                </div>
-              </div>
+          <div className="flex items-center flex-wrap gap-2 mt-8 pt-6 border-t border-white/10">
+            {filterTabs.map((cat) => (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => setActiveCategory(cat.id)}
+                className={`min-h-[40px] px-4 py-2 rounded-[10px] text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+                  activeCategory === cat.id
+                    ? 'bg-[#0070F3] text-white'
+                    : 'bg-white/10 text-zinc-200 hover:bg-white/20 border border-white/15'
+                }`}
+              >
+                {cat.name}
+              </button>
             ))}
           </div>
         </div>
+      </section>
 
-        {/* Custom Solution CTA Banner */}
-        <div className="glass-card rounded-3xl p-8 sm:p-12 text-center max-w-4xl mx-auto border border-white/10">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-white mb-4">
-            Need a Custom Architecture or Enterprise Quotation?
-          </h2>
-          <p className="text-sm text-white/70 mb-8 max-w-xl mx-auto">
-            Contact our senior architects to get a tailored technical proposal and NDA signed prior to development.
-          </p>
-          <Link
-            to="/contact?plan=enterprise-custom-software"
-            className="inline-flex items-center gap-2 bg-[#0070F3] hover:bg-[#005bb5] text-white font-bold px-8 py-4 rounded-full shadow-[0_0_30px_rgba(0,112,243,0.35)] transition-all hover:scale-105"
-          >
-            <span>Request Custom Enterprise Scope</span>
-            <ArrowRight className="w-5 h-5" />
-          </Link>
-        </div>
+      {/* Main Packages Sections */}
+      <div className="site-container section-space space-y-16">
+        {showCategory('website') && (
+          <section id="website" className="scroll-mt-24">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+              <div>
+                <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#0070F3]">
+                  Category A
+                </span>
+                <h2 className="text-fluid-h2 font-bold text-[#0A0A0C] mt-1">
+                  Website Development
+                </h2>
+              </div>
+              <a
+                href="#budget-solutions"
+                className="text-xs sm:text-sm font-semibold text-[#0A0A0C] hover:text-[#0070F3] inline-flex items-center gap-1 shrink-0"
+              >
+                <span>Need a smaller budget?</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
 
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+              {websitePlans.map((plan) => (
+                <PricingCard key={plan.id} plan={plan} />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {showCategory('wordpress') && (
+          <section id="wordpress" className="scroll-mt-24 pt-8 border-t border-[#DFDDD6]">
+            <div className="mb-8">
+              <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#0070F3]">
+                Category B
+              </span>
+              <h2 className="text-fluid-h2 font-bold text-[#0A0A0C] mt-1">
+                WordPress Development
+              </h2>
+            </div>
+
+            <div className="space-y-4">
+              {wordpressPlans.map((plan) => (
+                <PricingCard key={plan.id} plan={plan} layout="horizontal" />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {showCategory('shopify') && (
+          <section id="shopify" className="scroll-mt-24 pt-8 border-t border-[#DFDDD6]">
+            <div className="mb-6">
+              <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#0070F3]">
+                Category C
+              </span>
+              <h2 className="text-fluid-h2 font-bold text-[#0A0A0C] mt-1">
+                Shopify Development
+              </h2>
+            </div>
+
+            <div className="p-4 rounded-[10px] bg-white border border-[#DFDDD6] text-xs sm:text-sm text-[#0A0A0C] flex items-start gap-2.5 mb-8">
+              <Info className="w-4 h-4 text-[#0070F3] shrink-0 mt-0.5" />
+              <span>
+                <strong>Important:</strong> Shopify monthly subscription fees, paid themes, third-party apps, and transaction charges are NOT included in development pricing.
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+              {shopifyPlans.map((plan) => (
+                <PricingCard key={plan.id} plan={plan} />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {showCategory('design') && (
+          <section id="design" className="scroll-mt-24 pt-8 border-t border-[#DFDDD6]">
+            <div className="mb-8">
+              <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#0070F3]">
+                Category D
+              </span>
+              <h2 className="text-fluid-h2 font-bold text-[#0A0A0C] mt-1">
+                Graphic Design &amp; Branding
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {designBrandingPricing.map((service) => {
+                const waUrl = buildPackageWhatsAppUrl({
+                  packageName: service.name,
+                  startingPrice: service.price,
+                  category: 'Graphic Design & Branding',
+                });
+
+                return (
+                  <div
+                    key={service.id}
+                    className="studio-card card-pad bg-white border border-[#DFDDD6] flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="flex items-start justify-between gap-3 mb-3">
+                        <h3 className="text-lg font-bold text-[#0A0A0C]">{service.name}</h3>
+                        <span className="text-xs font-mono font-bold text-[#0070F3] bg-[#EFF6FF] border border-[#BFDBFE] px-2.5 py-1 rounded-[10px] shrink-0">
+                          {service.price}
+                        </span>
+                      </div>
+                      <p className="text-xs sm:text-sm text-[#64646C] leading-relaxed mb-4">
+                        {service.description}
+                      </p>
+                      <ul className="space-y-1.5 mb-5">
+                        {service.deliverables.map((item, idx) => (
+                          <li key={idx} className="text-xs text-[#3F3F46] flex items-center gap-2">
+                            <CheckCircle2 className="w-3.5 h-3.5 text-[#0070F3] shrink-0" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <a
+                      href={waUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full min-h-[42px] px-4 rounded-[10px] bg-[#F4F3EF] hover:bg-[#0A0A0C] text-[#0A0A0C] hover:text-white border border-[#DFDDD6] font-semibold text-xs flex items-center justify-center gap-2 transition-colors"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5" />
+                      <span>{service.price === 'Request a Quote' ? 'Request a Quote' : 'Get This Package'}</span>
+                    </a>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
+        {showCategory('maintenance') && (
+          <section id="maintenance" className="scroll-mt-24 pt-8 border-t border-[#DFDDD6]">
+            <div className="mb-8">
+              <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#0070F3]">
+                Category E
+              </span>
+              <h2 className="text-fluid-h2 font-bold text-[#0A0A0C] mt-1">
+                Maintenance, SEO &amp; Custom Applications
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {maintenanceSupportPricing.map((service) => {
+                const waUrl = buildPackageWhatsAppUrl({
+                  packageName: service.name,
+                  startingPrice: service.price,
+                  category: 'Maintenance & Support',
+                });
+
+                return (
+                  <div
+                    key={service.id}
+                    className="studio-card card-pad bg-white border border-[#DFDDD6] flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="flex items-start justify-between gap-2 mb-3">
+                        <h3 className="text-base font-bold text-[#0A0A0C]">{service.name}</h3>
+                        <span className="text-[11px] font-mono font-bold text-[#0070F3] bg-[#EFF6FF] border border-[#BFDBFE] px-2 py-1 rounded-[10px] shrink-0">
+                          {service.price}
+                        </span>
+                      </div>
+                      <p className="text-xs sm:text-sm text-[#64646C] leading-relaxed mb-4">
+                        {service.description}
+                      </p>
+                      <ul className="space-y-1.5 mb-5">
+                        {service.deliverables.map((item, idx) => (
+                          <li key={idx} className="text-xs text-[#3F3F46] flex items-center gap-2">
+                            <CheckCircle2 className="w-3.5 h-3.5 text-[#0070F3] shrink-0" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <a
+                      href={waUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full min-h-[42px] px-4 rounded-[10px] bg-[#F4F3EF] hover:bg-[#0A0A0C] text-[#0A0A0C] hover:text-white border border-[#DFDDD6] font-semibold text-xs flex items-center justify-center gap-2 transition-colors"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5" />
+                      <span>{service.price === 'Request a Quote' ? 'Request a Quote' : 'Get This Package'}</span>
+                    </a>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
+        {/* Scope, Exclusions & Paid Add-ons */}
+        <section className="pt-8 border-t border-[#DFDDD6]">
+          <div className="max-w-3xl mb-6">
+            <h2 className="text-xl sm:text-2xl font-bold text-[#0A0A0C] mb-2">
+              Scope, Exclusions &amp; Paid Add-ons
+            </h2>
+            <p className="text-sm text-[#64646C]">
+              Every package keeps one-time development pricing separate from recurring hosting, domain, and optional add-on costs.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="rounded-[10px] card-pad bg-white border border-[#DFDDD6]">
+              <h3 className="text-base font-bold text-[#0A0A0C] mb-4 flex items-center gap-2">
+                <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+                <span>Included in the Package</span>
+              </h3>
+              <ul className="space-y-3">
+                {pricingProfitabilityRules.included.map((item, i) => (
+                  <li key={i} className="text-xs sm:text-sm text-[#3F3F46] flex items-start gap-2.5 leading-relaxed">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-[10px] card-pad bg-white border border-[#DFDDD6]">
+              <h3 className="text-base font-bold text-[#0A0A0C] mb-4 flex items-center gap-2">
+                <XCircle className="w-5 h-5 text-rose-600 shrink-0" />
+                <span>Not Included (Separate Costs)</span>
+              </h3>
+              <ul className="space-y-3">
+                {pricingProfitabilityRules.notIncluded.map((item, i) => (
+                  <li key={i} className="text-xs sm:text-sm text-[#3F3F46] flex items-start gap-2.5 leading-relaxed">
+                    <XCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-[10px] card-pad bg-white border border-[#DFDDD6]">
+              <h3 className="text-base font-bold text-[#0A0A0C] mb-4 flex items-center gap-2">
+                <PlusCircle className="w-5 h-5 text-[#0070F3] shrink-0" />
+                <span>Additional Paid Services</span>
+              </h3>
+              <ul className="space-y-3">
+                {pricingProfitabilityRules.additionalServices.map((item, i) => (
+                  <li key={i} className="text-xs sm:text-sm text-[#3F3F46] flex items-start gap-2.5 leading-relaxed">
+                    <PlusCircle className="w-4 h-4 text-[#0070F3] shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* Responsive Package Comparison Table */}
+        <section className="pt-8 border-t border-[#DFDDD6]">
+          <div className="mb-6">
+            <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#0070F3] inline-flex items-center gap-1.5">
+              <Layers className="w-3.5 h-3.5" /> Side-by-Side Overview
+            </span>
+            <h2 className="text-xl sm:text-2xl font-bold text-[#0A0A0C] mt-1">
+              Quick Package Comparison
+            </h2>
+          </div>
+
+          <div className="hidden md:block overflow-x-auto rounded-[10px] border border-[#DFDDD6] bg-white">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="bg-[#0A0A0C] border-b border-white/10 text-xs font-bold text-white uppercase tracking-wider">
+                  <th className="py-4 px-5">Feature</th>
+                  <th className="py-4 px-5">Starter</th>
+                  <th className="py-4 px-5">Business</th>
+                  <th className="py-4 px-5">Professional</th>
+                  <th className="py-4 px-5">WordPress</th>
+                  <th className="py-4 px-5">Shopify</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#DFDDD6] text-xs lg:text-sm">
+                {packageComparisonRows.map((row) => (
+                  <tr key={row.feature} className="hover:bg-[#F4F3EF] transition-colors">
+                    <td className="py-4 px-5 font-semibold text-[#0A0A0C]">{row.feature}</td>
+                    <td className="py-4 px-5 text-[#64646C]">{row.starter}</td>
+                    <td className="py-4 px-5 text-[#64646C]">{row.business}</td>
+                    <td className="py-4 px-5 text-[#64646C]">{row.professional}</td>
+                    <td className="py-4 px-5 text-[#64646C]">{row.wordpress}</td>
+                    <td className="py-4 px-5 text-[#64646C]">{row.shopify}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="md:hidden space-y-4">
+            <div className="flex flex-wrap gap-2">
+              {mobileCompareColumns.map((col) => (
+                <button
+                  key={col.id}
+                  type="button"
+                  onClick={() => setMobileCompareTab(col.id)}
+                  className={`min-h-[38px] px-3 py-1.5 rounded-[10px] text-xs font-semibold border transition-colors cursor-pointer ${
+                    mobileCompareTab === col.id
+                      ? 'bg-[#0A0A0C] text-white border-[#0A0A0C]'
+                      : 'bg-white text-[#64646C] border-[#DFDDD6]'
+                  }`}
+                >
+                  {col.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="rounded-[10px] border border-[#DFDDD6] bg-white divide-y divide-[#DFDDD6]">
+              {packageComparisonRows.map((row) => (
+                <div key={row.feature} className="p-3.5 flex items-center justify-between gap-4 text-xs">
+                  <span className="font-semibold text-[#0A0A0C]">{row.feature}</span>
+                  <span className="text-[#64646C] text-right font-medium">
+                    {row[mobileCompareTab]}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
       </div>
+
+      <CustomBudgetSection />
     </div>
   );
 }

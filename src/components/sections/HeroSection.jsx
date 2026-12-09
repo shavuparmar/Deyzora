@@ -1,169 +1,165 @@
-import { motion } from 'framer-motion';
-import { ArrowRight, Star, ShieldCheck, Zap, CheckCircle2 } from 'lucide-react';
+import { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { ArrowRight, ArrowUpRight, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { stats } from '../../data/stats';
 
 export default function HeroSection() {
+  const containerRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start start', 'end start'],
+  });
+
+  const artworkY = useTransform(scrollYProgress, [0, 1], [0, 56]);
+  const cardFloatY = useTransform(scrollYProgress, [0, 1], [0, -32]);
+
   return (
-    <section className="relative min-h-[90vh] flex items-center pt-36 pb-20 overflow-hidden bg-black text-white">
-      {/* Accent Radial Glow (No Gradients) */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-[#0070F3]/15 rounded-full blur-[160px] pointer-events-none" />
+    <section
+      ref={containerRef}
+      className="relative overflow-hidden bg-[#F4F3EF] border-b border-[#DFDDD6] pt-10 pb-16 sm:pt-14 sm:pb-24 lg:pt-16 lg:pb-28"
+    >
+      <div
+        className="absolute inset-0 editorial-rule-grid pointer-events-none"
+        aria-hidden="true"
+      />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          
-          {/* Left Hero Column */}
+      <div className="site-container relative">
+        {/* Top Studio Micro Header Strip */}
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-8 mb-8 border-b border-[#DFDDD6] text-xs font-mono text-[#55555E]">
+          <div className="flex items-center gap-2.5 text-[#0A0A0C] font-semibold">
+            <span className="w-2 h-2 rounded-full bg-[#0070F3]" />
+            <span>DEYZORA INFOTECH &mdash; CREATIVE &amp; TECHNOLOGY STUDIO</span>
+          </div>
+          <div className="hidden sm:flex items-center gap-6">
+            <span>SURAT, INDIA &middot; WORLDWIDE</span>
+            <span className="text-[#0070F3]">WEB &middot; GROWTH &middot; AI STUDIO</span>
+          </div>
+        </div>
+
+        {/* Asymmetric Monumental Editorial Split */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Giant Typography Column */}
           <div className="lg:col-span-7 flex flex-col items-start text-left">
-            
-            <motion.div 
-              initial={{ opacity: 0, y: 15 }}
+            <motion.h1
+              initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-[#50E3C2] mb-6"
+              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+              className="text-monumental font-extrabold text-[#0A0A0C] uppercase tracking-tight mb-7"
             >
-              <span className="w-2 h-2 rounded-full bg-[#50E3C2] animate-pulse" />
-              <span>₹10L+ Standard Web Architecture & Engineering</span>
-            </motion.div>
-
-            <motion.h1 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white mb-6 leading-[1.08]"
-            >
-              We Build Digital Assets <br />
-              <span className="text-[#0070F3]">That Scale Your Revenue.</span>
+              WE MAKE <br />
+              <span className="text-[#0070F3] font-editorial lowercase font-normal pr-2">
+                digital
+              </span>
+              <br />
+              MATTER.
             </motion.h1>
 
-            <motion.p 
-              initial={{ opacity: 0, y: 20 }}
+            <motion.p
+              initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-lg sm:text-xl text-white/70 max-w-2xl leading-relaxed mb-8 font-normal"
+              transition={{ duration: 0.6, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+              className="text-base sm:text-xl text-[#1E1E22] max-w-[46ch] leading-relaxed font-medium mb-9"
             >
-              Sub-second speed, Apple-level UI/UX, and robust software architecture. Simple pricing with zero tech jargon for high-growth businesses.
+              Web experiences, creative campaigns, and intelligent digital solutions built to move ambitious businesses forward.
             </motion.p>
 
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
+            {/* Clean Contrast Action Strip */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto mb-10"
+              transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 w-full sm:w-auto mb-12"
             >
-              <Link 
-                to="/contact" 
-                className="h-14 px-8 rounded-full bg-[#0070F3] hover:bg-[#005bb5] text-white font-bold text-base shadow-[0_0_30px_rgba(0,112,243,0.35)] flex items-center justify-center gap-2 transition-all hover:scale-105 active:scale-95"
+              <a
+                href="#contact-enquiry"
+                className="min-h-[54px] px-8 rounded-[10px] bg-[#0A0A0C] hover:bg-[#0070F3] text-white font-semibold text-sm inline-flex items-center justify-center gap-2.5 transition-colors"
               >
-                <span>Start Your Project</span>
-                <ArrowRight className="w-5 h-5" />
-              </Link>
-              <Link 
-                to="/portfolio" 
-                className="h-14 px-8 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold text-base flex items-center justify-center transition-all hover:border-white/20"
+                <span>Start a Project</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
+
+              <a
+                href="#featured-work"
+                className="min-h-[54px] px-7 rounded-[10px] bg-transparent hover:bg-white border border-[#0A0A0C] text-[#0A0A0C] font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors"
               >
-                View Our Work
-              </Link>
+                <span>Explore Selected Work</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
             </motion.div>
 
-            {/* Live Trust Metrics */}
-            <motion.div 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              className="pt-8 border-t border-white/10 w-full grid grid-cols-2 sm:grid-cols-4 gap-6"
-            >
-              {stats.map((stat, i) => (
-                <div key={i} className="flex flex-col">
-                  <span className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-                    {stat.value}
-                  </span>
-                  <span className="text-xs text-white/50 font-medium">
-                    {stat.label}
-                  </span>
-                </div>
-              ))}
-            </motion.div>
-
+            {/* Open Discipline Anchors (No boxes) */}
+            <div className="w-full pt-6 border-t border-[#DFDDD6] flex flex-wrap items-center gap-x-8 gap-y-3 text-xs font-mono uppercase tracking-wider text-[#55555E]">
+              <Link to="/services/website-development" className="hover:text-[#0070F3] transition-colors">
+                01 / Web Engineering
+              </Link>
+              <Link to="/services/social-media-marketing" className="hover:text-[#0070F3] transition-colors">
+                02 / Digital Growth
+              </Link>
+              <Link to="/ai-creative-studio" className="hover:text-[#0070F3] transition-colors font-semibold text-[#0A0A0C]">
+                03 / AI Creative Studio
+              </Link>
+              <Link to="/services/logo-and-branding" className="hover:text-[#0070F3] transition-colors">
+                04 / Identity Design
+              </Link>
+            </div>
           </div>
 
-          {/* Right Visual Mockup Column */}
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="lg:col-span-5 relative"
-          >
-            {/* Interactive Agency Product Mockup */}
-            <div className="relative mx-auto max-w-md lg:max-w-none">
-              
-              {/* Window Frame Glass Container */}
-              <div className="rounded-3xl glass-card p-5 sm:p-6 shadow-[0_30px_70px_rgba(0,0,0,0.9)] relative overflow-hidden">
-                
-                {/* Window Controls */}
-                <div className="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
-                  <div className="flex items-center gap-2">
-                    <div className="w-3 h-3 rounded-full bg-red-500/80" />
-                    <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
-                    <div className="w-3 h-3 rounded-full bg-green-500/80" />
-                  </div>
-                  <div className="text-[11px] font-mono text-white/50 bg-white/5 px-3 py-1 rounded-full border border-white/10">
-                    deyzora.com/benchmark
-                  </div>
+          {/* Right Overlapping Exhibition Collage (Real Artwork + Live Browser Preview) */}
+          <div className="lg:col-span-5 relative">
+            <div className="relative">
+              {/* Primary Architectural Hero Visual Frame */}
+              <motion.div
+                style={{ y: artworkY }}
+                className="relative overflow-hidden rounded-[10px] bg-[#0A0A0C] border border-[#0A0A0C]/15 aspect-[4/5] sm:aspect-[10/11]"
+              >
+                <img
+                  src="/images/studio/brand-sculpture.jpg"
+                  alt="Deyzora Digital Studio 3D Smoked Glass & Steel Key Visual"
+                  className="w-full h-full object-cover object-center opacity-95"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0C]/90 via-transparent to-transparent" />
+
+                <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
+                  <span className="text-[10px] font-mono uppercase tracking-widest px-2.5 py-1 rounded-[10px] bg-black/60 backdrop-blur-md text-white border border-white/15">
+                    Studio Key Art
+                  </span>
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#50E3C2]" aria-hidden="true" />
                 </div>
 
-                {/* Dashboard Stats Preview */}
-                <div className="space-y-4">
-                  <div className="p-4 rounded-2xl bg-black/60 border border-white/10 flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-[#0070F3]/20 border border-[#0070F3]/30 flex items-center justify-center">
-                        <Zap className="w-5 h-5 text-[#0070F3]" />
-                      </div>
-                      <div>
-                        <div className="text-sm font-bold text-white">Performance Score</div>
-                        <div className="text-xs text-[#50E3C2] font-medium">100/100 Google Lighthouse</div>
-                      </div>
-                    </div>
-                    <span className="text-xs font-mono font-bold text-[#50E3C2] bg-[#50E3C2]/10 px-2.5 py-1 rounded-md border border-[#50E3C2]/30">0.37s</span>
+                {/* Embedded Floating Website Browser Slate */}
+                <div className="absolute bottom-4 left-4 right-4 bg-[#0A0A0C]/90 backdrop-blur-md border border-white/15 rounded-[10px] p-4 text-white">
+                  <div className="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-white/10 text-[10px] font-mono text-zinc-400">
+                    <span>deyzora.vercel.app</span>
+                    <span className="text-[#50E3C2]">ONLINE PLATFORM</span>
                   </div>
-
-                  <div className="p-4 rounded-2xl bg-black/60 border border-white/10 flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center">
-                        <ShieldCheck className="w-5 h-5 text-emerald-400" />
-                      </div>
-                      <div>
-                        <div className="text-sm font-bold text-white">Security & Code Standard</div>
-                        <div className="text-xs text-white/60">SOC2 & SSL Encrypted Stack</div>
-                      </div>
-                    </div>
-                    <CheckCircle2 className="w-5 h-5 text-emerald-400" />
-                  </div>
-
-                  {/* Code Block Snippet */}
-                  <div className="p-4 rounded-2xl bg-black/80 border border-white/10 font-mono text-xs text-white/80 leading-relaxed">
-                    <div className="text-white/40">// Premium Agency Standard</div>
-                    <div className="text-[#50E3C2]">const architecture = &#123;</div>
-                    <div className="pl-4">speed: <span className="text-yellow-300">"Sub-second"</span>,</div>
-                    <div className="pl-4">responsive: <span className="text-emerald-400">true</span>,</div>
-                    <div className="pl-4">maintenance: <span className="text-[#0070F3]">"24/7 Dedicated"</span></div>
-                    <div className="text-[#50E3C2]">&#125;;</div>
+                  <div className="text-sm font-bold leading-snug">
+                    Custom React, WordPress, Shopify &amp; Performance Campaigns
                   </div>
                 </div>
+              </motion.div>
 
-                {/* Rating Overlay */}
-                <div className="mt-4 p-3 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <Star className="w-4 h-4 text-yellow-400 fill-yellow-400" />
-                    <span className="text-xs font-bold text-white">4.9/5 Client Rating (150+ Reviews)</span>
-                  </div>
-                  <span className="text-[10px] text-[#0070F3] font-bold uppercase tracking-wider bg-[#0070F3]/10 px-2 py-0.5 rounded border border-[#0070F3]/30">Verified</span>
+              {/* Overlapping Floating Secondary Campaign Specimen (Desktop/Tablet) */}
+              <motion.div
+                style={{ y: cardFloatY }}
+                className="hidden sm:block absolute -left-8 lg:-left-12 top-12 w-44 xl:w-52 bg-white border border-[#DFDDD6] rounded-[10px] p-2 shadow-2xl"
+              >
+                <div className="aspect-[4/5] overflow-hidden rounded-[8px] bg-[#0A0A0C] mb-2">
+                  <img
+                    src="/images/studio/product-serum.jpg"
+                    alt="AI Commercial Product Photography Staging"
+                    loading="lazy"
+                    className="w-full h-full object-cover"
+                  />
                 </div>
-
-              </div>
-
+                <div className="px-1.5 pb-1 flex items-center justify-between gap-1">
+                  <span className="text-[10px] font-mono font-bold text-[#0A0A0C] uppercase">
+                    AI Studio Shoot
+                  </span>
+                  <Sparkles className="w-3.5 h-3.5 text-[#0070F3]" />
+                </div>
+              </motion.div>
             </div>
-          </motion.div>
-
+          </div>
         </div>
       </div>
     </section>

@@ -1,37 +1,38 @@
-import { Instagram, Linkedin, MessageCircle, Mail, Phone, Send } from 'lucide-react';
+import { Instagram, Linkedin, MessageCircle, Facebook, Github } from 'lucide-react';
 import { companyInfo } from './company';
 
-export const socialLinks = [
-  {
-    name: 'Instagram',
-    url: companyInfo.instagramUrl,
-    icon: Instagram,
-    color: 'text-pink-500',
-    hoverColor: 'hover:border-pink-500 hover:text-pink-500',
-    handle: companyInfo.instagram
-  },
+const candidateSocials = [
   {
     name: 'LinkedIn',
-    url: companyInfo.linkedinUrl,
+    url: companyInfo.socialLinks?.linkedin,
     icon: Linkedin,
-    color: 'text-blue-600',
-    hoverColor: 'hover:border-blue-600 hover:text-blue-600',
-    handle: 'Deyzora Infotech'
+    handle: 'Deyzora Infotech',
+  },
+  {
+    name: 'Instagram',
+    url: companyInfo.socialLinks?.instagram,
+    icon: Instagram,
+    handle: '@deyzorainfotech',
+  },
+  {
+    name: 'Facebook',
+    url: companyInfo.socialLinks?.facebook,
+    icon: Facebook,
+    handle: 'Deyzora Infotech',
+  },
+  {
+    name: 'GitHub',
+    url: companyInfo.socialLinks?.github,
+    icon: Github,
+    handle: '@deyzora',
   },
   {
     name: 'WhatsApp',
-    url: `https://wa.me/${companyInfo.whatsapp}`,
+    url: companyInfo.whatsapp ? `https://wa.me/${companyInfo.whatsapp}` : '',
     icon: MessageCircle,
-    color: 'text-green-500',
-    hoverColor: 'hover:border-green-500 hover:text-green-500',
-    handle: companyInfo.phone
+    handle: companyInfo.phone,
   },
-  {
-    name: 'Telegram',
-    url: 'https://t.me/deyzorainfotech',
-    icon: Send,
-    color: 'text-blue-400',
-    hoverColor: 'hover:border-blue-400 hover:text-blue-400',
-    handle: '@deyzorainfotech'
-  }
 ];
+
+// Only expose social links where an actual non-empty URL exists
+export const socialLinks = candidateSocials.filter((item) => Boolean(item.url && item.url.trim()));

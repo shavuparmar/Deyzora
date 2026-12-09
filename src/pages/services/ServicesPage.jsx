@@ -1,158 +1,204 @@
-import { useState } from 'react';
-import { Helmet } from 'react-helmet-async';
+import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  LayoutTemplate, ShoppingBag, Palette, Smartphone, Sparkles, Search, 
-  ShieldCheck, Cloud, Cpu, Bot, Video, Globe, ArrowRight, CheckCircle2 
-} from 'lucide-react';
-import { services } from '../../data/services';
+import { Search, ArrowRight, CheckCircle2 } from 'lucide-react';
+import SeoHead from '../../components/common/SeoHead';
+import { services as allServices, servicePillars } from '../../data/services';
+import { ServiceCard } from '../../components/cards/ServiceCard';
+import ContactCTA from '../../components/sections/ContactCTA';
 
-const iconMap = {
-  LayoutTemplate,
-  ShoppingBag,
-  Palette,
-  Smartphone,
-  Sparkles,
-  Search,
-  ShieldCheck,
-  Cloud,
-  Cpu,
-  Bot,
-  Video,
-  Globe
-};
-
-const categories = [
-  { id: 'all', label: 'All Services (12)' },
-  { id: 'Development', label: 'Web & Code' },
-  { id: 'Applications', label: 'Apps & Software' },
-  { id: 'E-Commerce', label: 'E-Commerce' },
-  { id: 'Design & Showcases', label: 'UI/UX & Portfolios' },
-  { id: 'Optimization', label: 'SEO & Speed' },
+const serviceCategories = [
+  { id: 'all', label: `All Services (${allServices.length})` },
+  { id: 'Website Development', label: 'Website Development' },
+  { id: 'Digital Marketing', label: 'Digital Marketing' },
+  { id: 'AI Creative Studio', label: 'AI Creative Studio' },
+  { id: 'Graphic Design & Branding', label: 'Graphic Design & Branding' },
+  { id: 'Business & Technology Solutions', label: 'Business & Tech Solutions' },
 ];
 
 export default function ServicesPage() {
   const [activeCategory, setActiveCategory] = useState('all');
+  const [searchQuery, setSearchQuery] = useState('');
 
-  const filteredServices = activeCategory === 'all'
-    ? services
-    : services.filter(s => s.category === activeCategory);
+  const filteredServices = useMemo(() => {
+    return allServices.filter((s) => {
+      const matchesCat = activeCategory === 'all' || s.category === activeCategory;
+      const q = searchQuery.trim().toLowerCase();
+      const matchesSearch =
+        !q ||
+        s.title.toLowerCase().includes(q) ||
+        s.description.toLowerCase().includes(q) ||
+        s.shortDescription.toLowerCase().includes(q);
+      return matchesCat && matchesSearch;
+    });
+  }, [activeCategory, searchQuery]);
 
   return (
-    <div className="pt-32 pb-24 bg-black text-white min-h-screen">
-      <Helmet>
-        <title>Engineering & Web Development Services | Deyzora Infotech</title>
-        <meta 
-          name="description" 
-          content="Explore all 12 specialized web engineering services offered by Deyzora Infotech. Fast React applications, E-commerce, UI/UX, maintenance, and sub-second speed boosts." 
-        />
-        <link rel="canonical" href="https://deyzora.com/services" />
-      </Helmet>
+    <div className="bg-white text-[#27272A] min-h-screen">
+      <SeoHead
+        title="Website Development, Digital Marketing & AI Creative Services | Deyzora Infotech"
+        description="Full agency service catalog: custom website development, WordPress, Shopify stores, SEO, Facebook/Instagram & Google Ads, AI Creative Studio, branding, and maintenance."
+        path="/services"
+        keywords="Website Development Services, WordPress Development Services, Shopify Website Development, Digital Marketing Agency in India, SEO Services, Social Media Marketing, Graphic Design Services"
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Services', path: '/services' },
+        ]}
+      />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Page Hero */}
-        <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#0070F3] bg-white/5 border border-white/10 px-4 py-1.5 rounded-full mb-4">
-            Production Engineering Capabilities
-          </span>
-          <h1 className="text-4xl sm:text-6xl font-extrabold text-white tracking-tight mb-6 leading-tight">
-            12 Tailored Services Built For Market Growth
-          </h1>
-          <p className="text-lg text-white/70 leading-relaxed font-normal">
-            Whether you need a high-converting landing page, an enterprise SaaS platform, or sub-second performance optimization—we deliver clean code without bloat.
-          </p>
+      {/* Services Hero */}
+      <section className="section-space studio-obsidian text-white border-b border-white/10">
+        <div className="site-container">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+            <div className="lg:col-span-8">
+              <span className="inline-flex items-center px-3 py-1 rounded-[10px] text-xs font-mono font-semibold uppercase tracking-widest bg-[#0070F3] text-white mb-4">
+                5 Core Service Pillars
+              </span>
+              <h1 className="text-monumental font-extrabold text-white uppercase tracking-tight mb-5">
+                DIGITAL{' '}
+                <span className="font-editorial lowercase font-normal text-[#50E3C2]">
+                  services
+                </span>
+                .
+              </h1>
+              <p className="text-sm sm:text-base text-zinc-300 max-w-[62ch] leading-relaxed">
+                Digital Development, Digital Marketing, AI Creative Studio, Design &amp; Branding, and Ongoing Technical Support designed to grow ambitious businesses.
+              </p>
+            </div>
+
+            <div className="lg:col-span-4 flex flex-wrap lg:justify-end gap-3">
+              <Link
+                to="/ai-creative-studio"
+                className="min-h-[46px] px-5 rounded-[10px] bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-xs sm:text-sm inline-flex items-center justify-center transition-colors"
+              >
+                AI Creative Studio
+              </Link>
+              <Link
+                to="/pricing"
+                className="min-h-[46px] px-5 rounded-[10px] bg-white hover:bg-[#0070F3] text-[#0A0A0C] hover:text-white font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors"
+              >
+                <span>View Pricing</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
         </div>
+      </section>
 
-        {/* Category Filters */}
-        <div className="flex items-center justify-center flex-wrap gap-2.5 mb-14">
-          {categories.map(cat => (
-            <button
-              key={cat.id}
-              onClick={() => setActiveCategory(cat.id)}
-              className={`px-5 py-2.5 rounded-full text-xs font-bold transition-all focus:outline-none ${
-                activeCategory === cat.id
-                  ? 'bg-[#0070F3] text-white shadow-[0_0_20px_rgba(0,112,243,0.4)]'
-                  : 'bg-white/5 text-white/70 hover:text-white hover:bg-white/10 border border-white/10'
-              }`}
-            >
-              {cat.label}
-            </button>
-          ))}
-        </div>
+      {/* Complete 5-Pillar Capabilities Breakdown */}
+      <section className="section-space bg-white border-b border-[#DFDDD6]">
+        <div className="site-container">
+          <div className="max-w-2xl mb-10">
+            <h2 className="text-fluid-h2 font-bold text-[#0A0A0C] mb-2">
+              Service Disciplines Breakdown
+            </h2>
+            <p className="text-sm sm:text-base text-[#64646C]">
+              Every capability inside our five core service pillars, organized cleanly.
+            </p>
+          </div>
 
-        {/* Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredServices.map(service => {
-            const IconComp = iconMap[service.icon] || LayoutTemplate;
-            return (
-              <div 
-                key={service.id}
-                className="glass-card rounded-3xl p-8 flex flex-col justify-between group hover:border-[#0070F3]/40"
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {servicePillars.map((pillar) => (
+              <div
+                key={pillar.id}
+                className="p-6 rounded-[10px] bg-[#F4F3EF] border border-[#DFDDD6] flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-6">
-                    <div className="w-12 h-12 rounded-2xl bg-[#0070F3]/15 border border-[#0070F3]/30 flex items-center justify-center text-[#0070F3] group-hover:bg-[#0070F3] group-hover:text-white transition-all duration-300">
-                      <IconComp className="w-6 h-6" />
-                    </div>
-                    <span className="text-[11px] font-semibold text-white/50 bg-white/5 border border-white/10 px-3 py-1 rounded-full uppercase tracking-wider">
-                      {service.category}
-                    </span>
-                  </div>
-
-                  <h2 className="text-2xl font-bold text-white mb-3 group-hover:text-[#50E3C2] transition-colors">
-                    {service.title}
-                  </h2>
-
-                  <p className="text-sm text-white/70 leading-relaxed mb-6">
-                    {service.description}
+                  <span className="text-xs font-mono font-bold text-[#0070F3] block mb-2">
+                    {pillar.code}
+                  </span>
+                  <h3 className="text-xl font-bold text-[#0A0A0C] mb-2">{pillar.title}</h3>
+                  <p className="text-xs sm:text-sm text-[#64646C] mb-5 leading-relaxed">
+                    {pillar.description}
                   </p>
-
-                  <div className="space-y-2 mb-6 border-t border-white/10 pt-4">
-                    <span className="text-xs font-bold uppercase tracking-wider text-white/50 block mb-2">Key Advantages:</span>
-                    {service.benefits.map((benefit, idx) => (
-                      <div key={idx} className="flex items-start gap-2 text-xs text-white/80">
-                        <CheckCircle2 className="w-4 h-4 text-[#50E3C2] shrink-0 mt-0.5" />
-                        <span>{benefit}</span>
-                      </div>
+                  <ul className="space-y-2 mb-6">
+                    {pillar.items.map((item) => (
+                      <li key={item} className="text-xs sm:text-sm text-[#3F3F46] flex items-start gap-2">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#0070F3] shrink-0 mt-1" />
+                        <span>{item}</span>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
 
-                <div className="pt-4 border-t border-white/10 flex items-center justify-between mt-auto">
-                  <span className="text-xs font-extrabold text-[#50E3C2]">{service.pricing}</span>
-                  <Link 
-                    to={`/services/${service.slug}`} 
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-[#0070F3] hover:bg-[#005bb5] px-4 py-2 rounded-full transition-all"
-                  >
-                    <span>Full Details</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-
+                <button
+                  type="button"
+                  onClick={() => setActiveCategory(pillar.title)}
+                  className="text-xs font-semibold text-[#0070F3] hover:text-[#0A0A0C] inline-flex items-center gap-1 cursor-pointer"
+                >
+                  <span>Filter {pillar.title} cards below</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
               </div>
-            );
-          })}
+            ))}
+          </div>
         </div>
+      </section>
 
-        {/* Custom Service CTA */}
-        <div className="mt-20 glass-card rounded-3xl p-8 sm:p-12 text-center max-w-4xl mx-auto border border-white/10">
-          <h3 className="text-2xl sm:text-3xl font-extrabold text-white mb-4">
-            Need a Custom Architecture or Unique Software Requirements?
-          </h3>
-          <p className="text-sm sm:text-base text-white/70 mb-8 max-w-2xl mx-auto">
-            We specialize in crafting custom digital solutions tailored to specific enterprise requirements. Talk directly with our lead architect.
-          </p>
-          <Link
-            to="/contact"
-            className="inline-flex items-center gap-2 bg-[#0070F3] hover:bg-[#005bb5] text-white font-bold px-8 py-4 rounded-full shadow-[0_0_30px_rgba(0,112,243,0.35)] transition-all hover:scale-105"
-          >
-            <span>Consult Lead Engineer</span>
-            <ArrowRight className="w-5 h-5" />
-          </Link>
+      {/* Filters & Detailed Individual Services Grid */}
+      <section className="section-space bg-[#F4F3EF]">
+        <div className="site-container">
+          <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 mb-10">
+            <div className="flex items-center flex-wrap gap-2">
+              {serviceCategories.map((cat) => (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => setActiveCategory(cat.id)}
+                  className={`min-h-[40px] px-4 py-2 rounded-[10px] text-xs font-semibold transition-colors cursor-pointer ${
+                    activeCategory === cat.id
+                      ? 'bg-[#0A0A0C] text-white'
+                      : 'bg-white text-[#64646C] hover:text-[#0A0A0C] border border-[#DFDDD6]'
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="relative w-full lg:w-80 shrink-0">
+              <Search className="w-4 h-4 text-[#64646C] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="search"
+                placeholder="Search services..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                aria-label="Search services"
+                className="w-full min-h-[42px] pl-10 pr-4 rounded-[10px] bg-white border border-[#DFDDD6] text-sm text-[#0A0A0C] placeholder-[#64646C] focus:outline-none focus:border-[#0070F3]"
+              />
+            </div>
+          </div>
+
+          {filteredServices.length === 0 ? (
+            <div className="text-center py-14 p-6 rounded-[10px] bg-white border border-[#DFDDD6] max-w-md mx-auto">
+              <p className="text-[#64646C] text-sm mb-3">No services match your search filter.</p>
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveCategory('all');
+                  setSearchQuery('');
+                }}
+                className="text-xs font-semibold text-[#0070F3] hover:underline cursor-pointer"
+              >
+                Reset filters
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6">
+              {filteredServices.map((service, idx) => (
+                <ServiceCard
+                  key={service.id}
+                  service={service}
+                  index={idx}
+                  showPricing
+                  className="bg-white"
+                />
+              ))}
+            </div>
+          )}
         </div>
+      </section>
 
-      </div>
+      <ContactCTA />
     </div>
   );
 }

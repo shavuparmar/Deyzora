@@ -1,154 +1,201 @@
-import { Helmet } from 'react-helmet-async';
-import { motion } from 'framer-motion';
-import { ShieldCheck, HeartHandshake, Zap, Target, Eye, Award } from 'lucide-react';
+import { ShieldCheck, HeartHandshake, Zap, Compass, Layers, Sparkles } from 'lucide-react';
+import SeoHead from '../components/common/SeoHead';
 import { Container } from '../components/ui/Container';
 import { Badge } from '../components/ui/Badge';
 import ContactCTA from '../components/sections/ContactCTA';
-import { companyInfo } from '../data/company';
 
-const values = [
+const philosophyCards = [
   {
+    code: '01',
     icon: ShieldCheck,
-    title: "Honesty & Transparency",
-    desc: "We tell you exactly what you need and what it costs upfront. No surprise fees or complicated jargon."
+    title: 'Honest & Transparent Scope',
+    desc: 'Clear pricing boundaries, honest role and portfolio labeling, and explicit separation of domain, hosting, and ad spend.',
   },
   {
+    code: '02',
     icon: Zap,
-    title: "Quality & Speed",
-    desc: "We build websites using modern web technology that loads in less than 1 second on all mobile devices."
+    title: 'Speed & Technical Craft',
+    desc: 'Lightweight interfaces tested systematically from 320px smartphones up to 4K screens with semantic SEO foundations.',
+  },
+  {
+    code: '03',
+    icon: Sparkles,
+    title: 'Design + AI Cohesiveness',
+    desc: 'Pairing human typography and art direction with AI production workflows so campaigns stay distinctive.',
+  },
+];
+
+const workReasons = [
+  {
+    icon: Compass,
+    title: 'Built Around Business Goals',
+    text: 'Every layout, search tag, and campaign visual connects directly to building brand trust and generating enquiries.',
+  },
+  {
+    icon: Layers,
+    title: 'Integrated Cross-Discipline Team',
+    text: 'Custom Web, WordPress, Shopify, Digital Marketing, Branding, and AI Creative Studio aligned cleanly.',
   },
   {
     icon: HeartHandshake,
-    title: "Long-Term Partnership",
-    desc: "We don't vanish after launching your website. We provide continuous support so your business thrives."
-  }
+    title: 'Direct Collaboration Across India & Global',
+    text: 'Operating cleanly from Surat, Gujarat, India with responsive WhatsApp and Email access for regional and international partners.',
+  },
 ];
 
 export default function About() {
   return (
-    <>
-      <Helmet>
-        <title>About Us | Deyzora Infotech</title>
-        <meta name="description" content="Learn who we are, why we started Deyzora Infotech, and how we help businesses grow with clean websites and apps." />
-      </Helmet>
+    <div className="bg-[#F4F3EF] text-[#1E1E22] min-h-screen">
+      <SeoHead
+        title="About Deyzora Infotech | Web, Marketing & AI Creative Agency in Surat, India"
+        description="Learn about Deyzora Infotech’s mission, vision, development philosophy, and commitment to honest scope, modern design quality, and measurable growth."
+        path="/about"
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'About', path: '/about' },
+        ]}
+      />
 
-      <main className="pt-28 bg-[var(--color-bg-dark)]">
-        
-        {/* Header Hero */}
-        <section className="py-16 border-b border-white/10">
-          <Container>
-            <div className="max-w-3xl mx-auto text-center">
-              <Badge variant="cyan" className="mb-4">About Deyzora</Badge>
-              <h1 className="text-4xl sm:text-6xl font-extrabold font-display text-white tracking-tight mb-6">
-                We Build Websites That Help Businesses Grow.
+      {/* Company Introduction */}
+      <section className="section-space studio-obsidian text-white border-b border-white/10">
+        <Container>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
+            <div className="lg:col-span-8">
+              <Badge variant="accent" className="mb-4 bg-[#0070F3] text-white border-none">
+                About Deyzora Infotech
+              </Badge>
+              <h1 className="text-monumental font-extrabold text-white uppercase tracking-tight mb-5">
+                BUILT ON{' '}
+                <span className="font-editorial lowercase font-normal text-[#50E3C2]">
+                  honest
+                </span>{' '}
+                CRAFT.
               </h1>
-              <p className="text-lg text-white/70 leading-relaxed">
-                Deyzora Infotech was founded with a simple mission: to make high quality web development, mobile apps, and digital design accessible to every business owner without complex technical headache.
+              <p className="text-sm sm:text-base text-zinc-300 max-w-[62ch] leading-relaxed">
+                Deyzora Infotech is an independent digital solutions studio based in Surat, Gujarat, India helping startups, small &amp; medium businesses, e-commerce brands, and international clients establish trustworthy digital experiences.
               </p>
             </div>
-          </Container>
-        </section>
 
-        {/* Story Section */}
-        <section className="py-20 border-b border-white/10 bg-[var(--color-bg-surface)]">
-          <Container>
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
-              <div>
-                <Badge variant="accent" className="mb-4">Our Journey</Badge>
-                <h2 className="text-3xl sm:text-4xl font-bold font-display text-white mb-6">
-                  Why We Started Deyzora
-                </h2>
-                <div className="space-y-4 text-white/70 leading-relaxed text-base">
-                  <p>
-                    A few years ago, we noticed that many small businesses and growing companies struggled to find reliable web developers. Too often, they were either quoted astronomical corporate prices or given slow, broken websites that looked cheap.
-                  </p>
-                  <p>
-                    We created Deyzora Infotech to bridge that gap. We combine top-tier software design standards with straightforward communication, fair pricing, and rapid delivery.
-                  </p>
-                  <p>
-                    Today, we have successfully delivered over <strong className="text-white">200+ projects</strong> for <strong className="text-white">150+ happy clients</strong> across healthcare, retail, logistics, services, and e-commerce.
-                  </p>
-                </div>
+            <div className="lg:col-span-4 bg-white/5 border border-white/15 rounded-[10px] p-6">
+              <span className="text-[11px] font-mono uppercase tracking-wider text-[#50E3C2] block mb-2">
+                Operating Base
+              </span>
+              <div className="text-lg font-bold text-white mb-1">
+                Surat, Gujarat, India
               </div>
-
-              <div className="grid grid-cols-2 gap-4">
-                <div className="p-6 rounded-3xl bg-white/5 border border-white/10 flex flex-col justify-center text-center">
-                  <span className="text-4xl font-extrabold font-display text-[var(--color-accent)] mb-2">5+</span>
-                  <span className="text-xs text-white/70">Years of Experience</span>
-                </div>
-                <div className="p-6 rounded-3xl bg-white/5 border border-white/10 flex flex-col justify-center text-center">
-                  <span className="text-4xl font-extrabold font-display text-[var(--color-accent-cyan)] mb-2">200+</span>
-                  <span className="text-xs text-white/70">Projects Delivered</span>
-                </div>
-                <div className="p-6 rounded-3xl bg-white/5 border border-white/10 flex flex-col justify-center text-center">
-                  <span className="text-4xl font-extrabold font-display text-emerald-400 mb-2">99%</span>
-                  <span className="text-xs text-white/70">Client Satisfaction</span>
-                </div>
-                <div className="p-6 rounded-3xl bg-white/5 border border-white/10 flex flex-col justify-center text-center">
-                  <span className="text-4xl font-extrabold font-display text-purple-400 mb-2">24/7</span>
-                  <span className="text-xs text-white/70">Dedicated Support</span>
-                </div>
-              </div>
+              <p className="text-xs text-zinc-400 leading-relaxed">
+                Serving businesses locally in Gujarat, nationwide across India, and remotely worldwide.
+              </p>
             </div>
-          </Container>
-        </section>
+          </div>
+        </Container>
+      </section>
 
-        {/* Mission & Vision */}
-        <section className="py-20 border-b border-white/10">
-          <Container>
-            <div className="grid md:grid-cols-2 gap-8">
-              <div className="p-8 rounded-3xl bg-white/5 border border-white/10">
-                <div className="w-12 h-12 rounded-2xl bg-[var(--color-accent)]/20 text-[var(--color-accent)] flex items-center justify-center mb-6">
-                  <Target className="w-6 h-6" />
-                </div>
-                <h3 className="text-2xl font-bold font-display text-white mb-3">Our Mission</h3>
-                <p className="text-white/70 leading-relaxed">
-                  To deliver fast, reliable, and beautiful digital products that generate real business revenue for our clients while keeping the entire process stress-free and transparent.
-                </p>
-              </div>
-
-              <div className="p-8 rounded-3xl bg-white/5 border border-white/10">
-                <div className="w-12 h-12 rounded-2xl bg-[var(--color-accent-cyan)]/20 text-[var(--color-accent-cyan)] flex items-center justify-center mb-6">
-                  <Eye className="w-6 h-6" />
-                </div>
-                <h3 className="text-2xl font-bold font-display text-white mb-3">Our Vision</h3>
-                <p className="text-white/70 leading-relaxed">
-                  To become the most trusted digital web development agency for growing businesses by constantly setting high standards in web performance, clean code, and customer satisfaction.
-                </p>
-              </div>
-            </div>
-          </Container>
-        </section>
-
-        {/* Core Values */}
-        <section className="py-20 bg-[var(--color-bg-surface)]">
-          <Container>
-            <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-16">
-              <Badge variant="purple" className="mb-4">Our Culture</Badge>
-              <h2 className="text-3xl sm:text-4xl font-extrabold font-display text-white mb-4">
-                Our Core Values
+      {/* Mission, Vision & Approach */}
+      <section className="section-space bg-[#FAFAFA] border-b border-[#E4E4E7]">
+        <Container>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="bg-white border border-[#E4E4E7] rounded-[10px] p-7">
+              <span className="text-xs font-mono font-bold text-[#4F46E5] block mb-2">OUR MISSION</span>
+              <h2 className="text-xl font-bold text-[#09090B] mb-3">
+                Deliver Credible Digital Craft Without Agency Bloat
               </h2>
+              <p className="text-sm text-[#52525B] leading-relaxed">
+                Make modern website engineering, SEO clarity, digital marketing, and creative production accessible through transparent communication and grounded scope.
+              </p>
             </div>
 
-            <div className="grid md:grid-cols-3 gap-8">
-              {values.map((v, i) => {
-                const Icon = v.icon;
-                return (
-                  <div key={i} className="p-8 rounded-3xl bg-white/5 border border-white/10">
-                    <div className="w-12 h-12 rounded-2xl bg-white/10 text-white flex items-center justify-center mb-6">
-                      <Icon className="w-6 h-6" />
+            <div className="bg-white border border-[#E4E4E7] rounded-[10px] p-7">
+              <span className="text-xs font-mono font-bold text-[#4F46E5] block mb-2">OUR VISION</span>
+              <h2 className="text-xl font-bold text-[#09090B] mb-3">
+                Where Web Craft, Marketing &amp; AI Converge Seamlessly
+              </h2>
+              <p className="text-sm text-[#52525B] leading-relaxed">
+                Become a trusted long-term partner for growing businesses needing high-performing websites paired with studio-level AI campaign production.
+              </p>
+            </div>
+
+            <div className="bg-[#09090B] text-white border border-[#27272A] rounded-[10px] p-7">
+              <span className="text-xs font-mono font-bold text-[#818CF8] block mb-2">OUR APPROACH</span>
+              <h2 className="text-xl font-bold text-white mb-3">
+                Listen First, Architect Cleanly, Verify Everything
+              </h2>
+              <p className="text-sm text-zinc-300 leading-relaxed">
+                Every website and campaign starts by aligning business needs, technical constraints, responsive fidelity, and honest expectations before execution begins.
+              </p>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* Development & Creative Philosophy + Values */}
+      <section className="section-space bg-white border-b border-[#E4E4E7]">
+        <Container>
+          <div className="max-w-2xl mb-10">
+            <Badge variant="indigo" className="mb-3">
+              Values &amp; Philosophy
+            </Badge>
+            <h2 className="text-fluid-h2 font-bold text-[#09090B] mb-2">
+              Our Commitment to Quality
+            </h2>
+            <p className="text-sm sm:text-base text-[#52525B]">
+              We build clean foundations that last rather than chasing fleeting visual gimmicks.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            {philosophyCards.map((val) => {
+              const IconComp = val.icon;
+              return (
+                <div
+                  key={val.title}
+                  className="studio-card card-pad flex flex-col justify-between bg-[#FAFAFA]"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-5">
+                      <div className="w-11 h-11 rounded-[10px] bg-white border border-[#E4E4E7] flex items-center justify-center text-[#4F46E5]">
+                        <IconComp className="w-5 h-5" />
+                      </div>
+                      <span className="text-xs font-mono font-bold text-[#71717A]">
+                        {val.code}
+                      </span>
                     </div>
-                    <h3 className="text-xl font-bold font-display text-white mb-2">{v.title}</h3>
-                    <p className="text-sm text-white/70 leading-relaxed">{v.desc}</p>
+                    <h3 className="text-lg font-bold text-[#09090B] mb-2">{val.title}</h3>
+                    <p className="text-xs sm:text-sm text-[#52525B] leading-relaxed">
+                      {val.desc}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Why Work With Deyzora */}
+          <div className="p-7 sm:p-10 rounded-[10px] bg-[#FAFAFA] border border-[#E4E4E7]">
+            <h3 className="text-xl font-bold text-[#09090B] mb-6">
+              Why Businesses Collaborate With Us
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {workReasons.map((r) => {
+                const IconComp = r.icon;
+                return (
+                  <div key={r.title} className="space-y-2">
+                    <div className="flex items-center gap-2 text-sm font-bold text-[#09090B]">
+                      <IconComp className="w-4 h-4 text-[#4F46E5]" />
+                      <span>{r.title}</span>
+                    </div>
+                    <p className="text-xs sm:text-sm text-[#52525B] leading-relaxed">
+                      {r.text}
+                    </p>
                   </div>
                 );
               })}
             </div>
-          </Container>
-        </section>
+          </div>
+        </Container>
+      </section>
 
-        <ContactCTA />
-      </main>
-    </>
+      <ContactCTA />
+    </div>
   );
 }
